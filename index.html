@@ -4334,13 +4334,25 @@ function cargarFavoritas() {
   }
 }
 
+function escHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function guardarFavorita() {
   if (rutinaActual.length === 0) return;
   const favs = cargarFavoritas();
   const nombres = rutinaActual.map(e => e.nombre);
   const fmt = document.getElementById("formato").value;
   const cfg = getWodConfigActual();
-  const titulo = getWodTitle();
+  const defTitulo = getWodTitle();
+
+  const inputNombre = prompt("Nombre para esta rutina favorita (puedes editarlo o pulsar Aceptar):", defTitulo);
+  if (inputNombre === null) return;
+  const titulo = inputNombre.trim() || defTitulo;
 
   const existe = favs.some(f => f.titulo === titulo && JSON.stringify(f.ejercicios) === JSON.stringify(nombres));
   if (!existe) {
@@ -4364,6 +4376,19 @@ function guardarFavorita() {
   }
 }
 
+function renombrarFavorita(id) {
+  const favs = cargarFavoritas();
+  const fav = favs.find(f => f.id === id);
+  if (!fav) return;
+  const nuevo = prompt("Nuevo nombre para esta rutina favorita:", fav.titulo || "");
+  if (nuevo === null) return;
+  const limpio = nuevo.trim();
+  if (!limpio) return;
+  fav.titulo = limpio;
+  try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch (e) {}
+  renderFavoritas();
+}
+
 function eliminarFavorita(id) {
   const favs = cargarFavoritas().filter(f => f.id !== id);
   try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch (e) {}
@@ -4385,14 +4410,15 @@ function renderFavoritas() {
     <div class="saved-item">
       <div class="saved-item-top">
         <div>
-          <div class="saved-item-title">&#9733; ${f.titulo}</div>
-          <div class="saved-item-meta">Guardada el ${f.fecha} • ${f.ejercicios.length} ejercicios</div>
+          <div class="saved-item-title">&#9733; ${escHtml(f.titulo)}</div>
+          <div class="saved-item-meta">Guardada el ${escHtml(f.fecha)} • ${f.ejercicios.length} ejercicios</div>
         </div>
       </div>
-      <div class="saved-item-exs">${f.ejercicios.map((n, i) => `${i + 1}. ${n}`).join(" · ")}</div>
+      <div class="saved-item-exs">${f.ejercicios.map((n, i) => `${i + 1}. ${escHtml(n)}`).join(" · ")}</div>
       <div class="saved-item-btns">
         <button type="button" class="btn-mini load" onclick="cargarFavoritaIdx(${idx}, false)">Cargar</button>
         <button type="button" class="btn-mini go" onclick="cargarFavoritaIdx(${idx}, true)">&#9654; Iniciar</button>
+        <button type="button" class="btn-mini" onclick="renombrarFavorita(${f.id})">&#9998; Renombrar</button>
         <button type="button" class="btn-mini del" onclick="eliminarFavorita(${f.id})">Eliminar</button>
       </div>
     </div>
@@ -9454,7 +9480,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.100",
+    version: "9.101",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -9786,7 +9812,12 @@ function aplicarRutinaConstructor(guardarEnFavs = false) {
   if (cantSel && [...cantSel.options].some(o => parseInt(o.value, 10) === objs.length)) {
     cantSel.value = String(objs.length);
   }
-  onWodFormatChange();
+  const paramsBox = document.getElementById("wod-format-params");
+  if (paramsBox && !paramsBox.innerHTML.trim()) {
+    onWodFormatChange();
+  } else {
+    updateWodTitle();
+  }
   renderRutina();
 
   if (guardarEnFavs) {
