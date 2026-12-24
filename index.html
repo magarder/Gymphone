@@ -23,6 +23,13 @@
   <meta name="twitter:title" content="GymPhone · Entrenamiento Híbrido 100 % Offline">
   <meta name="twitter:description" content="140 ejercicios ilustrados, Modo Libre, Plan Coach (8/12 semanas e HYROX) y cronómetro guiado 100 % offline.">
   <meta name="twitter:image" content="https://magarder.github.io/Gymphone/og-cover.png">
+  <script>
+    (function(){try{
+      var t=localStorage.getItem("gymphone_theme_v1");
+      if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+      if(localStorage.getItem("gymphone_plan_v1"))document.documentElement.classList.add("boot-plan");
+    }catch(e){}})();
+  </script>
   <style>
     :root {
       --bg: #ede9df;
@@ -2256,6 +2263,14 @@
       flex-direction: column;
       gap: 10px;
     }
+
+
+    /* === ARRANQUE DIRECTO EN COACH SIN PARPADEO === */
+    html.boot-plan #tab-libre,
+    html.boot-plan #floating-start-bar { display: none !important; }
+    html.boot-plan #tab-plan { display: block !important; }
+    html.boot-plan #tab-btn-libre { color: var(--muted); }
+    html.boot-plan #tab-btn-plan { color: var(--accent); }
 
 </style>
 </head>
@@ -6543,7 +6558,10 @@ function actualizarResumenFiltrosLibre() {
   el.textContent = parts.join(" · ");
 }
 
+let libreInicializado = false;
+
 function cambiarTab(tab) {
+  document.documentElement.classList.remove("boot-plan");
   const tabs = ["libre", "plan", "fav", "hist", "stats"];
   const target = tabs.includes(tab) ? tab : "libre";
   tabs.forEach(t => {
@@ -6553,7 +6571,13 @@ function cambiarTab(tab) {
     if (view) view.style.display = active ? "block" : "none";
     if (btn) btn.classList.toggle("active", active);
   });
-  if (target === "plan") renderPlanUI();
+  if (target === "libre" && !libreInicializado) {
+    libreInicializado = true;
+    if (!Array.isArray(rutinaActual) || rutinaActual.length === 0) {
+      aleatorizarConfiguracion();
+      refrescarSelectsCompactos();
+    }
+  } else if (target === "plan") renderPlanUI();
   else if (target === "fav") renderFavoritas();
   else if (target === "hist") renderHistorial();
   else if (target === "stats") renderEstadisticas();
@@ -9399,7 +9423,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.97",
+    version: "9.98",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -9564,7 +9588,11 @@ cargarSinImpacto();
 cargarEstiloLibre();
 cargarProgresiones();
 cargarPlanGuardado();
-aleatorizarConfiguracion();
+if (!planActivo) {
+  document.documentElement.classList.remove("boot-plan");
+  aleatorizarConfiguracion();
+  libreInicializado = true;
+}
 refrescarSelectsCompactos();
 // --- MENSAJE DE BIENVENIDA (PRIMERA VISITA) ---
 const WELCOME_KEY = "gymphone_welcome_seen_v1";
