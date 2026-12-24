@@ -8366,7 +8366,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.89",
+    version: "9.90",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -8534,6 +8534,12 @@ cargarPlanGuardado();
 aleatorizarConfiguracion();
 refrescarSelectsCompactos();
 if (planActivo) cambiarTab("plan");
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
