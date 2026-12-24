@@ -763,6 +763,17 @@
     .btn-mini.go { background: var(--green); color: #ffffff; border: none; }
     .btn-mini.load { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
     .btn-mini.del { color: #b91c1c; border-color: rgba(185, 28, 28, 0.30); background: rgba(185, 28, 28, 0.08); margin-left: auto; }
+    .btn-mini.del.icon-del {
+      margin-left: 0;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-mini.del.icon-del svg { width: 15px; height: 15px; display: block; }
     .empty-msg { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.9rem; line-height: 1.5; }
 
     #workout-mode > .wm-top,
@@ -4409,17 +4420,19 @@ function renderFavoritas() {
   list.innerHTML = favs.map((f, idx) => `
     <div class="saved-item">
       <div class="saved-item-top">
-        <div>
+        <div style="min-width:0;flex:1;">
           <div class="saved-item-title">&#9733; ${escHtml(f.titulo)}</div>
           <div class="saved-item-meta">Guardada el ${escHtml(f.fecha)} • ${f.ejercicios.length} ejercicios</div>
         </div>
+        <button type="button" class="btn-mini del icon-del" onclick="eliminarFavorita(${f.id})" title="Eliminar favorita" aria-label="Eliminar favorita">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
       </div>
       <div class="saved-item-exs">${f.ejercicios.map((n, i) => `${i + 1}. ${escHtml(n)}`).join(" · ")}</div>
-      <div class="saved-item-btns">
-        <button type="button" class="btn-mini load" onclick="cargarFavoritaIdx(${idx}, false)">Cargar</button>
-        <button type="button" class="btn-mini go" onclick="cargarFavoritaIdx(${idx}, true)">&#9654; Iniciar</button>
-        <button type="button" class="btn-mini" onclick="renombrarFavorita(${f.id})">&#9998; Renombrar</button>
-        <button type="button" class="btn-mini del" onclick="eliminarFavorita(${f.id})">Eliminar</button>
+      <div class="saved-item-btns" style="flex-wrap:nowrap;">
+        <button type="button" class="btn-mini load" style="flex:1;" onclick="cargarFavoritaIdx(${idx}, false)">Cargar</button>
+        <button type="button" class="btn-mini go" style="flex:1.15;" onclick="cargarFavoritaIdx(${idx}, true)">&#9654; Iniciar</button>
+        <button type="button" class="btn-mini" style="flex:1.1;" onclick="renombrarFavorita(${f.id})">&#9998; Renombrar</button>
       </div>
     </div>
   `).join("");
@@ -9480,7 +9493,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.101",
+    version: "9.102",
     exportadoEn: new Date().toISOString(),
     data
   };
