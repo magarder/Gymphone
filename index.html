@@ -2152,27 +2152,63 @@
 
     /* === PLAN COACH: CABECERA COMPACTA Y SIGUIENTE SESIÓN PROTAGONISTA === */
     .plan-header-card.compact {
-      padding: 11px 13px;
-      margin-bottom: 11px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .plan-header-card.compact .plan-top-row {
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: 6px;
     }
     .plan-header-card.compact .plan-title {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .plan-header-card.compact .plan-pct-inline {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
     .plan-header-card.compact .plan-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       margin-top: 2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .plan-header-card.compact .plan-prog-bar {
-      height: 6px;
-      margin: 8px 0 7px;
+      height: 5px;
+      margin: 6px 0 7px;
+    }
+    .plan-header-card.compact .plan-footer-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
     }
     .plan-header-card.compact .plan-badges {
-      gap: 5px;
+      gap: 4px;
       margin-top: 0;
+      flex: 1;
+      min-width: 0;
     }
     .plan-header-card.compact .plan-badge {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      line-height: 1.25;
+    }
+    .plan-header-card.compact .plan-reset-btn {
+      padding: 3px 8px;
       font-size: 0.68rem;
-      padding: 3px 7px;
+      font-weight: 800;
+      border-radius: 7px;
+      line-height: 1.2;
+      flex-shrink: 0;
+      margin-left: 0;
     }
     .plan-next-card.hero {
       border-width: 1.5px;
@@ -8698,17 +8734,18 @@ function renderPlanUI() {
   activeEl.innerHTML = `
     <div class="plan-header-card compact">
       <div class="plan-top-row">
-        <div>
-          <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Semanas` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Semanas (${planActivo.dias} días/sem)` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Semanas (${planActivo.dias} días/sem)` : (planActivo.objetivo === "BASICOS" ? `&#129521; Journey Básicos · ${planActivo.semanas} Semanas (${planActivo.dias} días/sem)` : `Plan ${planActivo.semanas} Semanas (${planActivo.dias} días/sem)`)))}</h2>
-          <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici &bull; " : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · Base ${clampChalecoKg(planActivo.chalecoKgBase || 8)} kg &bull; ` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? "100% Series con descanso real · Compuestos ancla &bull; " : (planActivo.objetivo === "BASICOS" ? "Clásico de básicos y progresiones &bull; " : "")))}Completadas: ${hechas} de ${total} sesiones (${pct}%)${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
-        </div>
-        <button type="button" class="btn-mini del" onclick="reiniciarPlan()">Reiniciar</button>
+        <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BASICOS" ? `&#129521; Journey Básicos · ${planActivo.semanas} Sem.` : `Plan ${planActivo.semanas} Sem. (${planActivo.dias} d/sem)`)))}</h2>
+        <span class="plan-pct-inline">${hechas}/${total} (${pct}%)</span>
       </div>
+      <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici" : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · ${planActivo.dias} días/sem` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `100% Series · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BASICOS" ? `Básicos y progresiones · ${planActivo.dias} días/sem` : `${planActivo.dias} días/sem`)))}${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
       <div class="plan-prog-bar"><div class="plan-prog-fill" style="width:${pct}%;"></div></div>
-      <div class="plan-badges">
-        ${planActivo.objetivo === "HYROX" ? `<span class="plan-badge hyrox">&#128293; HYROX 5 Días</span>` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `<span class="plan-badge chaleco">&#129466; Base ${clampChalecoKg(planActivo.chalecoKgBase || 8)} kg <button type="button" onclick="ajustarChalecoBasePlan(-2)" style="width:auto;padding:1px 6px;margin-left:4px;font-size:0.72rem;font-weight:900;border-radius:5px;">-</button><button type="button" onclick="ajustarChalecoBasePlan(2)" style="width:auto;padding:1px 6px;margin-left:3px;font-size:0.72rem;font-weight:900;border-radius:5px;">+</button></span>` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `<span class="plan-badge fuerza">&#128170; Fuerza · Series</span>` : (planActivo.objetivo === "BASICOS" ? `<span class="plan-badge basicos">&#129521; Básicos · Clásico</span>` : "")))}
-        <span class="plan-badge phase">Semana ${semActual}/${planActivo.semanas}: ${getFaseSemana(semActual, planActivo.semanas).nombre}</span>
-        <span class="plan-badge coach">${getTextoCoachOffset(planActivo.coachOffset)}</span>
+      <div class="plan-footer-row">
+        <div class="plan-badges">
+          ${planActivo.objetivo === "CALISTENIA_CHALECO" ? `<span class="plan-badge chaleco">&#129466; Base ${clampChalecoKg(planActivo.chalecoKgBase || 8)} kg <button type="button" onclick="ajustarChalecoBasePlan(-2)" style="width:auto;padding:1px 5px;margin-left:3px;font-size:0.68rem;font-weight:900;border-radius:5px;">-</button><button type="button" onclick="ajustarChalecoBasePlan(2)" style="width:auto;padding:1px 5px;margin-left:2px;font-size:0.68rem;font-weight:900;border-radius:5px;">+</button></span>` : ""}
+          <span class="plan-badge phase">Sem. ${semActual}/${planActivo.semanas} · ${getFaseSemana(semActual, planActivo.semanas).nombre}</span>
+          <span class="plan-badge coach">${getTextoCoachOffset(planActivo.coachOffset)}</span>
+        </div>
+        <button type="button" class="btn-mini del plan-reset-btn" onclick="reiniciarPlan()">Reiniciar</button>
       </div>
     </div>
 
@@ -9362,7 +9399,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.95",
+    version: "9.96",
     exportadoEn: new Date().toISOString(),
     data
   };
