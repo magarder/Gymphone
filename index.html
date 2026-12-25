@@ -886,6 +886,12 @@
       border-color: rgba(217, 119, 6, 0.30);
       color: #78350f;
     }
+    .plan-badge.runner { background: rgba(3, 105, 161, 0.11); color: #0369a1; border-color: rgba(3, 105, 161, 0.32); }
+    .plan-obj-hint.runner {
+      background: rgba(3, 105, 161, 0.08);
+      border-color: rgba(3, 105, 161, 0.28);
+      color: #0c4a6e;
+    }
 
     .plan-next-card {
       background: linear-gradient(155deg, rgba(21, 128, 61, 0.08), var(--card) 55%) var(--card);
@@ -1546,6 +1552,12 @@
       background: rgba(245, 158, 11, 0.10);
       border-color: rgba(245, 158, 11, 0.36);
       color: #fde68a;
+    }
+    html[data-theme="dark"] .plan-badge.runner { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.42); }
+    html[data-theme="dark"] .plan-obj-hint.runner {
+      background: rgba(56, 189, 248, 0.10);
+      border-color: rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
     }
     html[data-theme="dark"] .plan-next-card {
       background: linear-gradient(155deg, rgba(34, 197, 94, 0.08), rgba(20, 25, 34, 0.96) 50%) var(--card);
@@ -2416,12 +2428,19 @@
       <select id="plan-objetivo" onchange="onPlanObjetivoChange()">
         <option value="GENERAL" selected>General / Híbrido</option>
         <option value="FUERZA_HIPERTROFIA">&#128170; Fuerza e Hipertrofia</option>
-        <option value="BASICOS">&#129521; Básicos</option>
         <option value="CALISTENIA_CHALECO">&#129466; Calistenia Lastrada</option>
         <option value="BARRA_ANILLAS">&#129336; Barra &amp; Anillas</option>
         <option value="KETTLEBELL_PRO">&#128276; Kettlebell Hardstyle</option>
         <option value="EXPRESS_METABOLICO">&#9889; Express Metabólico</option>
+        <option value="FUERZA_CARRERA">&#127939; Fuerza y Carrera</option>
         <option value="HYROX">&#128293; HYROX</option>
+      </select>
+    </div>
+    <div id="plan-general-estilo-wrap" style="margin-bottom:10px;">
+      <label>Selección de ejercicios</label>
+      <select id="plan-general-estilo" onchange="onPlanObjetivoChange()">
+        <option value="VARIADO" selected>Variado (Catálogo completo)</option>
+        <option value="BASICOS">&#129521; Solo Básicos (Compuestos)</option>
       </select>
     </div>
     <div class="grid-ctrl">
@@ -2469,10 +2488,15 @@
       Los días de <strong>Fuerza (D1 y D2 en 4-5d; D1 y D3 en 3d)</strong> trabajan por <strong>series completas con descanso real (90-120 s)</strong>; los días de <strong>Hipertrofia (D3 y D4 en 4-5d; D2 en 3d)</strong> usan <strong>Superseries A/B</strong> emparejando antagonistas.<br>
       <em>3 días = Full Body &bull; 4-5 días = Pierna / Torso / Pierna / Torso (llegas con 48 h de piernas frescas al Día 5 de &#127939; Carrera Z2 / &#128692; Bici Estática).</em>
     </div>
+    <div id="plan-objetivo-hint-general" class="plan-obj-hint">
+      <strong>General / Híbrido (8 o 12 semanas · Series Fuerza + Metabólico):</strong><br>
+      El programa todoterreno con el <strong>catálogo completo variado</strong>. Los días de fuerza (D1 en 3d; D1 y D2 en 4-5d) trabajan por <strong>Series con descanso real</strong>, combinados con EMOM, AMRAP, Tabata y Superseries A/B.<br>
+      <em>3 días = Full Body &bull; 4 días = Torso / Pierna / Metabólico / Tracción &amp; Carry (piernas frescas) &bull; 5 días añade &#127939; Carrera Base Z2 / &#128692; Bici Estática.</em>
+    </div>
     <div id="plan-objetivo-hint-basicos" class="plan-obj-hint basicos">
-      <strong>&#129521; Journey Básicos (8 o 12 semanas · Series de Fuerza + Circuitos):</strong><br>
-      Prioriza siempre los movimientos básicos y compuestos principales (<em>Pull Ups, Push Ups y variantes, Dips, Inverted Rows, Swings, Presses, Squats, Lunges, Burpees y Wall Balls</em>). Los días de fuerza (D1 en 3 días; D1 y D2 en 4-5 días) trabajan por <strong>Series con descanso real</strong>, combinados con metabólico y resistencia.<br>
-      <em>Elige arriba 8 o 12 semanas y 3, 4 o 5 días/semana. Ideal cuando prefieres centrarte en progresar sobre los básicos de siempre.</em>
+      <strong>&#129521; General / Híbrido · Solo Básicos (8 o 12 semanas · Series + Circuitos):</strong><br>
+      Misma estructura equilibrada que General, pero priorizando siempre los <strong>básicos y compuestos principales</strong> (<em>Pull Ups, Push Ups y variantes, Dips, Inverted Rows, Swings, Presses, Squats, Lunges, Burpees y Wall Balls</em>) con progresiones ancla por día.<br>
+      <em>Ideal cuando prefieres centrarte en progresar sobre los movimientos clásicos de siempre.</em>
     </div>
     <div id="plan-chaleco-wrap" style="display:none;margin-top:10px;">
       <label>&#129466; Peso inicial del chaleco (Bloque Base)</label>
@@ -2506,6 +2530,11 @@
       <strong>&#9889; Journey Express Metabólico (20-25 min · Alta densidad):</strong><br>
       Sesiones cortas y directas 100 % en <strong>Superseries A/B</strong> (descansos de 45 s), <strong>EMOM</strong>, <strong>AMRAP</strong>, <strong>Tabata</strong> y <strong>For Time</strong>, sin bloques largos de Series tradicionales.<br>
       <em>3 días = Full Body denso &bull; 4 días = Superseries Torso / EMOM-AMRAP Pierna / Tabata-For Time Metabólico / Superseries Torso &amp; Carry (sin pierna el D4) &bull; 5 días añade Carrera Base Z2 / Bici Estática.</em>
+    </div>
+    <div id="plan-objetivo-hint-runner" class="plan-obj-hint runner">
+      <strong>&#127939; Journey Fuerza y Carrera (4 días · 2 Fuerza sin impacto + 2 Carrera/Bici):</strong><br>
+      D1: Fuerza Full Body A (<strong>Series</strong> · pierna unilateral, empuje, tracción y core) &bull; D2: &#127939; Carrera Calidad (Progresivo / Fartlek / Series) &bull; D3: Fuerza Full Body B (<strong>Superseries A/B</strong> · cadena posterior, torso y core · sin cuádriceps pesados) &bull; D4: &#127939; Carrera Base Z2 / Tirada Larga.<br>
+      <em>Fuerza 100 % sin saltos ni impacto para cuidar sóleo y tendón de Aquiles. Ambos días de carrera incluyen cambio a &#128692; Bici Estática y Benchmark final sin impacto en D3 de la última semana.</em>
     </div>
     <button type="button" class="btn-start-wod" style="margin-top:14px;" onclick="crearNuevoPlan()">&#128640; Crear Mi Plan</button>
   </div>
@@ -3721,10 +3750,15 @@ function generarRutinaPorPatrones(eq, nivel, cantidad, patrones, enfFallback = "
   const modoClasico = Boolean(opts && opts.modoClasico);
   const soloCalisteniaLastrable = Boolean(opts && opts.soloCalisteniaLastrable);
   const aptoTabata = Boolean(opts && opts.aptoTabata);
+  const sinImpactoOpt = Boolean(opts && opts.sinImpacto);
   let eqPool = filtrarPoolPorEq(eq);
   if (soloCalisteniaLastrable) {
     const lastrables = eqPool.filter(e => !CALISTENIA_CHALECO_EXCLUSIONES.has(e.nombre) && e.eq !== "TRX / Suspensión");
     if (lastrables.length > 0) eqPool = lastrables;
+  }
+  if (sinImpactoOpt) {
+    const sinImp = eqPool.filter(e => !SIN_IMPACTO_EXCLUSIONES.has(e.nombre));
+    if (sinImp.length >= cantidad) eqPool = sinImp;
   }
   if (aptoTabata) {
     const segurosTabata = eqPool.filter(e => !TABATA_EXCLUSIONES.has(e.nombre));
@@ -4038,6 +4072,10 @@ function cambiarUno(idx) {
     const segurosTabata = candidatos.filter(e => !TABATA_EXCLUSIONES.has(e.nombre));
     if (segurosTabata.length > 0) candidatos = segurosTabata;
   }
+  if (planActivo && sesionPlanEnCurso && planActivo.objetivo === "FUERZA_CARRERA") {
+    const sinImpCand = candidatos.filter(e => !SIN_IMPACTO_EXCLUSIONES.has(e.nombre));
+    if (sinImpCand.length > 0) candidatos = sinImpCand;
+  }
   if (candidatos.length > 0) {
     const esClasico = (planActivo && sesionPlanEnCurso)
       ? (planActivo.objetivo === "BASICOS" || planActivo.objetivo === "CALISTENIA_CHALECO" || planActivo.objetivo === "FUERZA_HIPERTROFIA")
@@ -4199,7 +4237,7 @@ function renderRutina() {
         const blk = getBloqueSemana(ses.semana, planActivo.semanas);
         planBannerHtml = `
           <div class="plan-ctx-banner">
-            <span>&#129521; Journey Básicos · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk} (Clásico ancla)</span>
+            <span>&#129521; General · Solo Básicos · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk}</span>
             <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
           </div>`;
       } else if (planActivo.objetivo === "CALISTENIA_CHALECO") {
@@ -4229,6 +4267,13 @@ function renderRutina() {
         planBannerHtml = `
           <div class="plan-ctx-banner">
             <span>&#9889; Express Metabólico · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk} (Alta densidad)</span>
+            <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
+          </div>`;
+      } else if (planActivo.objetivo === "FUERZA_CARRERA") {
+        const blk = getBloqueSemana(ses.semana, planActivo.semanas);
+        planBannerHtml = `
+          <div class="plan-ctx-banner">
+            <span>&#127939; Fuerza y Carrera · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk} (Sin impacto)</span>
             <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
           </div>`;
       } else {
@@ -6555,6 +6600,20 @@ function getBenchmarkNombres(eq, objetivo = "GENERAL", nivel = "EXIGENTE") {
     }
     return ["2 Handed Kettlebell Swings", "Push Ups On Kettlebells", "Goblet Squat", "Burpees"];
   }
+  if (objetivo === "FUERZA_CARRERA") {
+    if (eq === "Peso Corporal / Cardio") {
+      return ["Bulgarian Split Squats", "Push Ups", "Single Leg Hip Thrusts", "Plank"];
+    }
+    if (eq === "BODYWEIGHT_ALL") {
+      return nivel === "MODERADO"
+        ? ["Bulgarian Split Squats", "Ring Rows", "Push Ups", "Ring Glute Bridge"]
+        : ["Bulgarian Split Squats", "Pull Ups", "Push Ups", "Ring Hamstring Curls"];
+    }
+    if (eq === "2 Kettlebells") {
+      return ["Front Squat", "Double Kettlebell Row", "Double Kb Overhead Press", "Double Kettlebell Farmer Carry"];
+    }
+    return ["2 Handed Kettlebell Swings", "Goblet Squat", "Alternating Rows", "Push Ups On Kettlebells"];
+  }
   // Estilo Cindy: básicos de tracción, empuje y pierna sin pausas
   if (eq === "BODYWEIGHT_ALL") {
     if (nivel === "MODERADO") {
@@ -6603,7 +6662,7 @@ function registrarBenchmarkSiAplica(tiempoSegs) {
   const prev = sameHist.length > 0 ? sameHist[sameHist.length - 1] : null;
   const registro = {
     objetivo: objCur,
-    plan: objCur === "HYROX" ? `HYROX ${planActivo.semanas} sem` : (objCur === "CALISTENIA_CHALECO" ? `Calistenia ${clampChalecoKg(planActivo.chalecoKgBase || 8)}kg · ${planActivo.semanas} sem` : (objCur === "BARRA_ANILLAS" ? `Barra/Anillas ${planActivo.semanas} sem` : (objCur === "KETTLEBELL_PRO" ? `Kettlebell ${planActivo.semanas} sem` : (objCur === "EXPRESS_METABOLICO" ? `Express Met. ${planActivo.semanas} sem` : (objCur === "FUERZA_HIPERTROFIA" ? `Fuerza/Hip. ${planActivo.semanas} sem` : (objCur === "BASICOS" ? `Básicos ${planActivo.semanas} sem` : `General ${planActivo.semanas} sem`)))))),
+    plan: objCur === "HYROX" ? `HYROX ${planActivo.semanas} sem` : (objCur === "CALISTENIA_CHALECO" ? `Calistenia ${clampChalecoKg(planActivo.chalecoKgBase || 8)}kg · ${planActivo.semanas} sem` : (objCur === "BARRA_ANILLAS" ? `Barra/Anillas ${planActivo.semanas} sem` : (objCur === "KETTLEBELL_PRO" ? `Kettlebell ${planActivo.semanas} sem` : (objCur === "EXPRESS_METABOLICO" ? `Express Met. ${planActivo.semanas} sem` : (objCur === "FUERZA_CARRERA" ? `Fuerza y Carrera ${planActivo.semanas} sem` : (objCur === "FUERZA_HIPERTROFIA" ? `Fuerza/Hip. ${planActivo.semanas} sem` : (objCur === "BASICOS" ? `Básicos ${planActivo.semanas} sem` : `General ${planActivo.semanas} sem`))))))),
     eq: eqCur,
     tiempoSegs,
     tiempoTxt: formatTime(tiempoSegs),
@@ -6809,6 +6868,24 @@ function getProgsExcluidasParaSesion(plan, sesion) {
     }
   }
   // En Journey Kettlebell Hardstyle repartimos bisagra_kb, empuje_kb y pierna_kb por día protagonista
+  if (plan.objetivo === "FUERZA_CARRERA") {
+    if (sesion.dia === 1) {
+      // D1 Fuerza Full Body A: Pierna + Empuje + Core suelo
+      excl.add("traccion_barra");
+      excl.add("bisagra_kb");
+      excl.add("bisagra_anillas");
+      excl.add("core_barra");
+    } else {
+      // D3 Fuerza Full Body B (Superseries): Tracción + Bisagra + Core barra
+      excl.add("pierna_bw");
+      excl.add("pierna_kb");
+      excl.add("empuje_bw");
+      excl.add("empuje_kb");
+      excl.add("empuje_anillas");
+      excl.add("core_bw");
+    }
+    return excl;
+  }
   if (plan.objetivo === "EXPRESS_METABOLICO") {
     if (plan.dias >= 4) {
       if (sesion.dia === 1) {
@@ -7024,13 +7101,14 @@ function getOptsPatronesSesion(plan, sesion) {
   const modoClasico = Boolean(plan && (plan.objetivo === "BASICOS" || plan.objetivo === "CALISTENIA_CHALECO" || plan.objetivo === "FUERZA_HIPERTROFIA"));
   const soloCalisteniaLastrable = Boolean(plan && plan.objetivo === "CALISTENIA_CHALECO");
   const aptoTabata = Boolean(
-    plan && sesion && sesion.formato !== "SERIES" && sesion.formato !== "SUPERSERIES" && plan.objetivo !== "HYROX" && plan.objetivo !== "CALISTENIA_CHALECO" && plan.objetivo !== "FUERZA_HIPERTROFIA" && plan.objetivo !== "BARRA_ANILLAS" && plan.objetivo !== "KETTLEBELL_PRO" && (
+    plan && sesion && sesion.formato !== "SERIES" && sesion.formato !== "SUPERSERIES" && plan.objetivo !== "HYROX" && plan.objetivo !== "CALISTENIA_CHALECO" && plan.objetivo !== "FUERZA_HIPERTROFIA" && plan.objetivo !== "BARRA_ANILLAS" && plan.objetivo !== "KETTLEBELL_PRO" && plan.objetivo !== "FUERZA_CARRERA" && (
       (plan.dias === 3 && sesion.dia === 2) ||
       (plan.dias >= 4 && sesion.dia === 3) ||
       sesion.formato === "TABATA"
     )
   );
-  return { preferCarryKB, preservarOrden, modoClasico, soloCalisteniaLastrable, aptoTabata };
+  const sinImpacto = Boolean(plan && plan.objetivo === "FUERZA_CARRERA");
+  return { preferCarryKB, preservarOrden, modoClasico, soloCalisteniaLastrable, aptoTabata, sinImpacto };
 }
 
 function getNombresEvitarEnBloque(plan, sesion, extraEvitar = null) {
@@ -7653,11 +7731,80 @@ function getSesionBiciHyrox(sem, totalSemanas, tipo) {
   return { titulo: "🚴 Bici Base: Tirada Larga Z2", desc: "55-60 min constantes en Zona 2 (cadencia 85 rpm, resistencia estable)" };
 }
 
+function getSesionCarreraFuerzaCarrera(sem, totalSemanas, tipo) {
+  const fase = getFaseSemana(sem, totalSemanas, "FUERZA_CARRERA");
+  if (tipo === "CALIDAD") {
+    if (fase.deltaVol <= -1) {
+      return { titulo: "🏃 Carrera Calidad: Activación Suave", desc: "20' Z2 suaves + 4 rectas de 80 m alegres (sin fatiga) + 5' trote" };
+    }
+    if (fase.deltaVol === 0) {
+      return sem % 2 === 1
+        ? { titulo: "🏃 Carrera Calidad: Progresivo Z2→Z3", desc: "10' Z2 + 15' progresivo hasta Zona 3 controlada + 5' enfriamiento" }
+        : { titulo: "🏃 Carrera Calidad: Fartlek Aeróbico", desc: "10' suave + 6x(2' ritmo vivo Z3 / 2' trote Z2) + 5' enfriamiento" };
+    }
+    if (fase.deltaVol === 1) {
+      return sem % 2 === 1
+        ? { titulo: "🏃 Carrera Calidad: Series 400 m", desc: "10' calentamiento + 6x400 m ritmo vivo (desc. 90 s caminando) + 5' trote" }
+        : { titulo: "🏃 Carrera Calidad: Tempo Sostenido Z3", desc: "10' Z2 + 20' ritmo sostenido en Zona 3 + 5' enfriamiento" };
+    }
+    return sem % 2 === 1
+      ? { titulo: "🏃 Carrera Calidad: Umbral 800 m", desc: "10' calentamiento + 4x800 m ritmo umbral (desc. 2' caminando) + 5' trote" }
+      : { titulo: "🏃 Carrera Calidad: Fartlek Largo Z3-Z4", desc: "10' Z2 + 4x(4' ritmo fuerte Z3-Z4 / 2' trote Z2) + 5' enfriamiento" };
+  }
+  // tipo === "BASE" (Día 4 — Tirada Base Z2)
+  if (fase.deltaVol <= -1) {
+    return { titulo: "🏃 Carrera Base: Trote Regenerativo Z2", desc: "25-30 min muy suaves en Zona 2 (conversacional) para asimilar carga y cuidar tendones" };
+  }
+  if (fase.deltaVol === 0) {
+    return { titulo: "🏃 Carrera Base: Rodaje Z2", desc: "35-40 min continuos en Zona 2 estricta (ritmo cómodo · piernas frescas tras D3)" };
+  }
+  if (fase.deltaVol === 1) {
+    return { titulo: "🏃 Carrera Base: Tirada Z2 Continua", desc: "45 min constantes en Zona 2 estricta (pasa a bici si notas sóleo o Aquiles cargados)" };
+  }
+  return { titulo: "🏃 Carrera Base: Tirada Larga Z2", desc: "50-55 min constantes en Zona 2 estricta (construcción aeróbica sostenida)" };
+}
+
+function getSesionBiciFuerzaCarrera(sem, totalSemanas, tipo) {
+  const fase = getFaseSemana(sem, totalSemanas, "FUERZA_CARRERA");
+  if (tipo === "CALIDAD") {
+    if (fase.deltaVol <= -1) {
+      return { titulo: "🚴 Bici Calidad: Activación Suave", desc: "25' Z2 suave + 4 aceleraciones de 20 s (95 rpm) sin fatiga + 5' suave" };
+    }
+    if (fase.deltaVol === 0) {
+      return sem % 2 === 1
+        ? { titulo: "🚴 Bici Calidad: Progresivo Z2→Z3", desc: "8' suave + 18' subiendo resistencia cada 6' hasta Z3 + 5' enfriamiento" }
+        : { titulo: "🚴 Bici Calidad: Fartlek Aeróbico", desc: "8' suave + 6x(2' resistencia media-alta / 2' suave) + 5' enfriamiento" };
+    }
+    if (fase.deltaVol === 1) {
+      return sem % 2 === 1
+        ? { titulo: "🚴 Bici Calidad: Intervalos Cortos", desc: "8' suave + 8x(90 s fuerte Z4 / 90 s suave) + 5' enfriamiento" }
+        : { titulo: "🚴 Bici Calidad: Tempo Sostenido Z3", desc: "8' suave + 20' ritmo sostenido en Zona 3 (85-90 rpm) + 5' enfriamiento" };
+    }
+    return sem % 2 === 1
+      ? { titulo: "🚴 Bici Calidad: Intervalos Umbral", desc: "8' suave + 5x(3' fuerte Z4 / 2' suave) + 5' enfriamiento" }
+      : { titulo: "🚴 Bici Calidad: Fartlek Largo Z3-Z4", desc: "8' suave + 4x(4' fuerte Z3-Z4 / 2' suave) + 5' enfriamiento" };
+  }
+  // tipo === "BASE" (Día 4)
+  if (fase.deltaVol <= -1) {
+    return { titulo: "🚴 Bici Base: Rodaje Regenerativo Z2", desc: "30-35 min muy suaves en Zona 2 (resistencia baja, 80-85 rpm)" };
+  }
+  if (fase.deltaVol === 0) {
+    return { titulo: "🚴 Bici Base: Rodaje Z2", desc: "40-45 min continuos en Zona 2 (resistencia media-baja, 80-90 rpm)" };
+  }
+  if (fase.deltaVol === 1) {
+    return { titulo: "🚴 Bici Base: Tirada Z2 Continua", desc: "45-50 min constantes en Zona 2 (cadencia 85 rpm, resistencia estable)" };
+  }
+  return { titulo: "🚴 Bici Base: Tirada Larga Z2", desc: "55-60 min constantes en Zona 2 (cadencia 85 rpm, resistencia estable)" };
+}
+
 function getInfoCardioSesion(plan, sesion) {
   if (!sesion) return { titulo: "", desc: "" };
   if (sesion.modoBici) {
     if (sesion.biciTitulo && sesion.biciDesc) {
       return { titulo: sesion.biciTitulo, desc: sesion.biciDesc };
+    }
+    if (sesion.carreraTipo === "FC_CALIDAD" || sesion.carreraTipo === "FC_BASE") {
+      return getSesionBiciFuerzaCarrera(sesion.semana, plan ? plan.semanas : 12, sesion.carreraTipo === "FC_CALIDAD" ? "CALIDAD" : "BASE");
     }
     if (sesion.carreraTipo) {
       return getSesionBiciHyrox(sesion.semana, plan ? plan.semanas : 12, sesion.carreraTipo);
@@ -7673,9 +7820,11 @@ function toggleModoBiciSesion(sesionId) {
   if (!sesion || !sesion.esCarrera || sesion.esDescanso || sesion.esDiaCarrera || sesion.completada) return;
   sesion.modoBici = !sesion.modoBici;
   if (sesion.modoBici && (!sesion.biciTitulo || !sesion.biciDesc)) {
-    const biciInfo = sesion.carreraTipo
-      ? getSesionBiciHyrox(sesion.semana, planActivo.semanas, sesion.carreraTipo)
-      : getSesionBici(sesion.semana, planActivo.semanas);
+    const biciInfo = (sesion.carreraTipo === "FC_CALIDAD" || sesion.carreraTipo === "FC_BASE")
+      ? getSesionBiciFuerzaCarrera(sesion.semana, planActivo.semanas, sesion.carreraTipo === "FC_CALIDAD" ? "CALIDAD" : "BASE")
+      : sesion.carreraTipo
+        ? getSesionBiciHyrox(sesion.semana, planActivo.semanas, sesion.carreraTipo)
+        : getSesionBici(sesion.semana, planActivo.semanas);
     sesion.biciTitulo = biciInfo.titulo;
     sesion.biciDesc = biciInfo.desc;
   }
@@ -7878,23 +8027,30 @@ function onPlanObjetivoChange() {
   const diasEl = document.getElementById("plan-dias");
   const eqEl = document.getElementById("plan-eq");
   const hintHyrox = document.getElementById("plan-objetivo-hint");
+  const hintGeneral = document.getElementById("plan-objetivo-hint-general");
   const hintFuerza = document.getElementById("plan-objetivo-hint-fuerza");
   const hintBasicos = document.getElementById("plan-objetivo-hint-basicos");
   const hintChaleco = document.getElementById("plan-objetivo-hint-chaleco");
   const hintBarra = document.getElementById("plan-objetivo-hint-barra");
   const hintKB = document.getElementById("plan-objetivo-hint-kb");
   const hintExpress = document.getElementById("plan-objetivo-hint-express");
+  const hintRunner = document.getElementById("plan-objetivo-hint-runner");
   const chalecoWrap = document.getElementById("plan-chaleco-wrap");
+  const generalEstiloWrap = document.getElementById("plan-general-estilo-wrap");
+  const generalEstiloEl = document.getElementById("plan-general-estilo");
   if (!objEl || !diasEl) return;
   const obj = objEl.value;
   if (hintHyrox) hintHyrox.style.display = "none";
+  if (hintGeneral) hintGeneral.style.display = "none";
   if (hintFuerza) hintFuerza.style.display = "none";
   if (hintBasicos) hintBasicos.style.display = "none";
   if (hintChaleco) hintChaleco.style.display = "none";
   if (hintBarra) hintBarra.style.display = "none";
   if (hintKB) hintKB.style.display = "none";
   if (hintExpress) hintExpress.style.display = "none";
+  if (hintRunner) hintRunner.style.display = "none";
   if (chalecoWrap) chalecoWrap.style.display = "none";
+  if (generalEstiloWrap) generalEstiloWrap.style.display = "none";
 
   if (eqEl) {
     Array.from(eqEl.options).forEach(opt => { opt.disabled = false; });
@@ -7907,9 +8063,6 @@ function onPlanObjetivoChange() {
   } else if (obj === "FUERZA_HIPERTROFIA") {
     diasEl.disabled = false;
     if (hintFuerza) hintFuerza.style.display = "block";
-  } else if (obj === "BASICOS") {
-    diasEl.disabled = false;
-    if (hintBasicos) hintBasicos.style.display = "block";
   } else if (obj === "CALISTENIA_CHALECO") {
     diasEl.disabled = false;
     if (eqEl) {
@@ -7945,8 +8098,18 @@ function onPlanObjetivoChange() {
   } else if (obj === "EXPRESS_METABOLICO") {
     diasEl.disabled = false;
     if (hintExpress) hintExpress.style.display = "block";
+  } else if (obj === "FUERZA_CARRERA") {
+    diasEl.value = "4";
+    diasEl.disabled = true;
+    if (hintRunner) hintRunner.style.display = "block";
   } else {
     diasEl.disabled = false;
+    if (generalEstiloWrap) generalEstiloWrap.style.display = "block";
+    if (generalEstiloEl && generalEstiloEl.value === "BASICOS") {
+      if (hintBasicos) hintBasicos.style.display = "block";
+    } else if (hintGeneral) {
+      hintGeneral.style.display = "block";
+    }
   }
 }
 
@@ -9128,11 +9291,104 @@ function getPlantillasExpressMetabolico(eq, dias) {
       ];
 }
 
+function getPlantillasFuerzaCarrera(eq) {
+  const sinBarra = (eq === "Peso Corporal / Cardio");
+  const soloBW = (eq === "Peso Corporal / Cardio" || eq === "BODYWEIGHT_ALL");
+
+  const d1 = sinBarra
+    ? {
+        fmt: "SERIES",
+        enf: "Pierna (Sentadilla / Zancada)",
+        cant: 4,
+        etiqueta: "Fuerza Full Body A (Pierna unilateral, Empuje & Core · Sin impacto)",
+        patrones: [
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Assisted Pistol Squats", "Step Ups", "High Step Ups", "Lunge", "Bodyweight Squats"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Decline Push Up", "Diamond Push Ups", "Pike Push Ups"] },
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["High Step Ups", "Reverse Lunge To Knee Drive", "Lateral Step Ups", "Step Ups", "Lunge"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank", "Plank", "Shoulder Taps", "Bird Dog"] }
+        ],
+        warmupTipo: "FULL"
+      }
+    : soloBW
+      ? {
+          fmt: "SERIES",
+          enf: "Pierna (Sentadilla / Zancada)",
+          cant: 4,
+          etiqueta: "Fuerza Full Body A (Pierna unilateral, Empuje, Tracción & Core)",
+          patrones: [
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Assisted Pistol Squats", "Pistol Squats", "High Step Ups", "Bodyweight Squats"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Ring Push Ups", "Straight Bar Dips", "Decline Push Up", "Push Ups"] },
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Ring Rows", "Inverted Rows"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank", "Dead Hang", "Plank", "Ring Ab Rollouts"] }
+          ],
+          warmupTipo: "FULL"
+        }
+      : {
+          fmt: "SERIES",
+          enf: "Pierna (Sentadilla / Zancada)",
+          cant: 4,
+          etiqueta: "Fuerza Full Body A (Pierna unilateral, Empuje, Tracción & Carry)",
+          patrones: [
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Front Squat", "Goblet Squat", "Kettlebell Lunge", "Reverse Lunge (With Goblet Hold)", "High Step Ups"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Single Arm Press", "Double Kb Overhead Press", "Single Arm Overhead Press", "Push Ups On Kettlebells", "Ring Push Ups", "Push Ups"] },
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Single Arm Row", "Double Kettlebell Row", "Alternating Rows", "Pull Ups", "Chin Ups", "Ring Rows"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Single Arm Farmer Carry", "Double Kettlebell Farmer Carry", "Double Farmer Carry", "Side Plank"], preferCarryKB: true }
+          ],
+          warmupTipo: "FULL"
+        };
+
+  const d3 = sinBarra
+    ? {
+        fmt: "SUPERSERIES",
+        enf: "Bisagra / Cadena Posterior",
+        cant: 4,
+        etiqueta: "Fuerza Full Body B · Superseries A/B (Cadena Post., Empuje & Core · Piernas frescas)",
+        patrones: [
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Single Leg Hip Thrusts", "Prone Back Extension"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Decline Push Up", "Diamond Push Ups", "Crossover Push Ups", "Push Ups"] },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Prone Back Extension", "Single Leg Hip Thrusts"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank With Rotation", "Bird Dog", "Shoulder Taps", "Spider Man Crawls"] }
+        ],
+        warmupTipo: "FULL"
+      }
+    : soloBW
+      ? {
+          fmt: "SUPERSERIES",
+          enf: "Bisagra / Cadena Posterior",
+          cant: 4,
+          etiqueta: "Fuerza Full Body B · Superseries A/B (Cadena Post., Tracción, Empuje & Core)",
+          patrones: [
+            { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Ring Face Pulls", "Inverted Rows", "Chin Ups", "Pull Ups"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Decline Push Up", "Diamond Push Ups", "Pike Push Ups", "Push Ups"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Raises", "Hanging Knee Raises", "Side Plank With Rotation", "Ring Ab Rollouts", "Toes To Bar"] }
+          ],
+          warmupTipo: "FULL"
+        }
+      : {
+          fmt: "SUPERSERIES",
+          enf: "Bisagra / Cadena Posterior",
+          cant: 4,
+          etiqueta: "Fuerza Full Body B · Superseries A/B (Cadena Post., Tracción, Empuje & Core)",
+          patrones: [
+            { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Single Leg Deadlifts", "Single Leg Deadlifts (2 Kettlebells)", "Single Leg Deadlifts With One Kettlebell", "Romanian Deadlifts", "Ring Hamstring Curls", "Deadlifts"] },
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Double Kettlebell Row", "Single Arm Row", "Alternating Rows", "Ring Rows", "Chin Ups", "Pull Ups"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Alternating Floor Press", "One Arm Kettlebell Bench Press", "Push Press", "Single Arm Push Press", "Ring Push Ups", "Push Ups"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Half Kneeling Windmill", "Windmill", "Single Arm Farmer Carry", "Hanging Leg Raises", "Side Plank With Rotation"], preferCarryKB: true }
+          ],
+          warmupTipo: "FULL"
+        };
+
+  return { 1: d1, 3: d3 };
+}
+
 function crearNuevoPlan() {
   const objetivoEl = document.getElementById("plan-objetivo");
-  const objetivo = objetivoEl ? objetivoEl.value : "GENERAL";
+  const rawObjetivo = objetivoEl ? objetivoEl.value : "GENERAL";
+  const generalEstilo = document.getElementById("plan-general-estilo")?.value || "VARIADO";
+  const objetivo = (rawObjetivo === "GENERAL" && generalEstilo === "BASICOS") ? "BASICOS" : rawObjetivo;
   const semanas = parseInt(document.getElementById("plan-semanas").value, 10) || 12;
-  const dias = objetivo === "HYROX" ? 5 : (parseInt(document.getElementById("plan-dias").value, 10) || 3);
+  const dias = objetivo === "HYROX" ? 5 : (objetivo === "FUERZA_CARRERA" ? 4 : (parseInt(document.getElementById("plan-dias").value, 10) || 3));
   const rawEq = document.getElementById("plan-eq").value || "ALL";
   const eq = objetivo === "CALISTENIA_CHALECO"
     ? (rawEq === "Peso Corporal / Cardio" ? "Peso Corporal / Cardio" : "BODYWEIGHT_ALL")
@@ -9158,13 +9414,14 @@ function crearNuevoPlan() {
             ? getPlantillasExpressMetabolico(eq, dias)
             : getPlantillasGeneral(eq, dias);
   const hyroxMap = objetivo === "HYROX" ? getPlantillasHyrox(eq) : null;
+  const fuerzaCarreraMap = objetivo === "FUERZA_CARRERA" ? getPlantillasFuerzaCarrera(eq) : null;
   const sesiones = [];
   let idCounter = 1;
 
   const semBenchHyrox = semanas === 8 ? 6 : 10;
   for (let s = 1; s <= semanas; s++) {
     const fase = getFaseSemana(s, semanas, objetivo);
-    const diaBench = dias === 5 ? 4 : dias;
+    const diaBench = objetivo === "FUERZA_CARRERA" ? 3 : (dias === 5 ? 4 : dias);
     const esSemanaCarreraHyrox = objetivo === "HYROX" && s === semanas;
     for (let d = 1; d <= dias; d++) {
       if (esSemanaCarreraHyrox) {
@@ -9288,6 +9545,33 @@ function crearNuevoPlan() {
           rpe: null,
           fecha: null
         });
+      } else if (objetivo === "FUERZA_CARRERA" && (d === 2 || d === 4)) {
+        const tipoC = d === 2 ? "CALIDAD" : "BASE";
+        const runInfo = getSesionCarreraFuerzaCarrera(s, semanas, tipoC);
+        const biciInfo = getSesionBiciFuerzaCarrera(s, semanas, tipoC);
+        sesiones.push({
+          id: idCounter++,
+          semana: s,
+          dia: d,
+          fase: fase.nombre,
+          deltaVol: fase.deltaVol,
+          formato: "CARRERA",
+          enfoque: "CARRERA",
+          cantidad: 1,
+          etiqueta: runInfo.titulo,
+          carreraDesc: runInfo.desc,
+          carreraTipo: d === 2 ? "FC_CALIDAD" : "FC_BASE",
+          biciTitulo: biciInfo.titulo,
+          biciDesc: biciInfo.desc,
+          modoBici: false,
+          patrones: null,
+          warmupTipo: "LOWER",
+          esCarrera: true,
+          esBenchmark: false,
+          completada: false,
+          rpe: null,
+          fecha: null
+        });
       } else if (objetivo !== "HYROX" && dias === 5 && d === 5) {
         const runInfo = getSesionCarrera(s, semanas);
         const biciInfo = getSesionBici(s, semanas);
@@ -9334,9 +9618,9 @@ function crearNuevoPlan() {
           fecha: null
         });
       } else {
-        const tpl = objetivo === "HYROX" ? hyroxMap[d] : baseDias[(d - 1) % baseDias.length];
+        const tpl = objetivo === "HYROX" ? hyroxMap[d] : (objetivo === "FUERZA_CARRERA" ? fuerzaCarreraMap[d] : baseDias[(d - 1) % baseDias.length]);
         let fmt = tpl.fmt;
-        if (objetivo === "FUERZA_HIPERTROFIA") {
+        if (objetivo === "FUERZA_HIPERTROFIA" || objetivo === "FUERZA_CARRERA") {
           // Fuerza e Hipertrofia: respeta SERIES en días de Fuerza y SUPERSERIES A/B en días de Hipertrofia
           fmt = tpl.fmt || "SERIES";
         } else if (objetivo === "HYROX") {
@@ -9626,7 +9910,7 @@ function calcularParametrosSesionPlan(plan, sesion, express = false) {
     return { sets, restSec, superset: true, resumen: `Superseries A/B · ${sets}x (${restSec}s desc.)` };
   }
   if (sesion.formato === "SERIES") {
-    const esFuerza = Boolean(plan && (plan.objetivo === "FUERZA_HIPERTROFIA" || plan.objetivo === "BARRA_ANILLAS" || plan.objetivo === "KETTLEBELL_PRO"));
+    const esFuerza = Boolean(plan && (plan.objetivo === "FUERZA_HIPERTROFIA" || plan.objetivo === "BARRA_ANILLAS" || plan.objetivo === "KETTLEBELL_PRO" || plan.objetivo === "FUERZA_CARRERA"));
     const esCalistenia = Boolean(plan && plan.objetivo === "CALISTENIA_CHALECO");
     let sets, restSec;
     if (esFuerza || esCalistenia) {
@@ -9696,6 +9980,7 @@ function renderPlanUI() {
   if (!planActivo) {
     setupEl.style.display = "block";
     activeEl.style.display = "none";
+    onPlanObjetivoChange();
     return;
   }
   setupEl.style.display = "none";
@@ -9886,10 +10171,10 @@ function renderPlanUI() {
   activeEl.innerHTML = `
     <div class="plan-header-card compact">
       <div class="plan-top-row">
-        <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BARRA_ANILLAS" ? `&#129336; Barra &amp; Anillas · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `&#128276; Kettlebell Hardstyle · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "EXPRESS_METABOLICO" ? `&#9889; Express Metabólico · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BASICOS" ? `&#129521; Journey Básicos · ${planActivo.semanas} Sem.` : `Plan ${planActivo.semanas} Sem. (${planActivo.dias} d/sem)`))))))}</h2>
+        <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BARRA_ANILLAS" ? `&#129336; Barra &amp; Anillas · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `&#128276; Kettlebell Hardstyle · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "EXPRESS_METABOLICO" ? `&#9889; Express Metabólico · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_CARRERA" ? `&#127939; Fuerza y Carrera · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BASICOS" ? `&#129521; General · Básicos · ${planActivo.semanas} Sem.` : `Plan ${planActivo.semanas} Sem. (${planActivo.dias} d/sem)`)))))))}</h2>
         <span class="plan-pct-inline">${hechas}/${total} (${pct}%)</span>
       </div>
-      <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici" : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BARRA_ANILLAS" ? `Gimnástica, anillas y barra · ${planActivo.dias} días/sem` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `Grinds + Balísticos (${planActivo.eq === "1 Kettlebell" ? "1 KB" : "1-2 KB"}) · ${planActivo.dias} días/sem` : (planActivo.objetivo === "EXPRESS_METABOLICO" ? `Superseries A/B + Circuitos (20-25') · ${planActivo.dias} días/sem` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `Series + Superseries A/B · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BASICOS" ? `Básicos y progresiones · ${planActivo.dias} días/sem` : `${planActivo.dias} días/sem`))))))}${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
+      <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici" : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BARRA_ANILLAS" ? `Gimnástica, anillas y barra · ${planActivo.dias} días/sem` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `Grinds + Balísticos (${planActivo.eq === "1 Kettlebell" ? "1 KB" : "1-2 KB"}) · ${planActivo.dias} días/sem` : (planActivo.objetivo === "EXPRESS_METABOLICO" ? `Superseries A/B + Circuitos (20-25') · ${planActivo.dias} días/sem` : (planActivo.objetivo === "FUERZA_CARRERA" ? "2 Fuerza (Sin impacto) + 2 Carrera/Bici" : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `Series + Superseries A/B · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BASICOS" ? `Básicos y progresiones · ${planActivo.dias} días/sem` : `${planActivo.dias} días/sem`)))))))}${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
       <div class="plan-prog-bar"><div class="plan-prog-fill" style="width:${pct}%;"></div></div>
       <div class="plan-footer-row">
         <div class="plan-badges">
@@ -10560,7 +10845,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.111",
+    version: "9.113",
     exportadoEn: new Date().toISOString(),
     data
   };
