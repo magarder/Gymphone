@@ -2588,6 +2588,18 @@
   </div>
 </div>
 
+<!-- MODAL REANUDAR ENTRENAMIENTO EN CURSO -->
+<div id="resume-wod-modal" class="wu-ask-modal">
+  <div class="wu-ask-box" onclick="event.stopPropagation()">
+    <h3 class="wu-ask-title">&#9201; Entreno en curso</h3>
+    <p class="wu-ask-sub" id="resume-wod-sub">Tienes un entrenamiento guardado sin terminar. ¿Quieres continuar exactamente donde lo dejaste?</p>
+    <div class="wu-ask-btns">
+      <button type="button" class="wu-ask-no" onclick="reanudarEntrenoGuardado()">&#9654; Reanudar entreno</button>
+      <button type="button" class="wu-ask-cancel" onclick="descartarEntrenoGuardado()">&#10005; Descartar</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL RECORDATORIO BACKUP SEMANAL -->
 <div id="week-backup-modal" class="wu-ask-modal" onclick="if(event.target===this) cerrarRecordatorioBackupSemana(false)">
   <div class="wu-ask-box" onclick="event.stopPropagation()">
@@ -4500,7 +4512,12 @@ document.addEventListener("visibilitychange", () => {
       adquirirWakeLock("nosleep-video-wu");
       tickWarmupLoop();
     }
+  } else if (document.visibilityState === "hidden") {
+    guardarEstadoEntrenoActivo();
   }
+});
+window.addEventListener("pagehide", () => {
+  guardarEstadoEntrenoActivo();
 });
 
 // --- AUDIO BEEP OFFLINE (WEB AUDIO API) + VIBRACIÓN ---
@@ -4622,6 +4639,173 @@ let wmEmomDoneMin = false;
 let wmInPrep = false;
 let wmPrepRem = 10;
 let wmCompleted = false;
+const ACTIVE_WOD_KEY = "gymphone_active_wod_v1";
+const ACTIVE_WOD_MAX_AGE_MS = 8 * 60 * 60 * 1000;
+
+function guardarEstadoEntrenoActivo() {
+  try {
+    const wm = document.getElementById("workout-mode");
+    if (!wm || wm.style.display !== "flex" || wmCompleted || !Array.isArray(rutinaActual) || rutinaActual.length === 0) {
+      return;
+    }
+    const rawFmt = document.getElementById("formato")?.value || wmFormato;
+    const snap = {
+      v: 1,
+      savedAt: Date.now(),
+      rawFmt,
+      wmFormato,
+      wmConfig,
+      wmSegs,
+      wmPaused,
+      wmIdx,
+      wmRonda,
+      wmEjCompletados,
+      wmInRest,
+      wmRestRem,
+      wmEmomDoneMin,
+      wmInPrep,
+      wmPrepRem,
+      ejercicios: rutinaActual.map(e => e.nombre),
+      titulo: getWodTitle(),
+      sesionPlanEnCurso: sesionPlanEnCurso || null,
+      modoExpressActivo: Boolean(modoExpressActivo),
+      chaleco: {
+        activo: Boolean(chalecoConfig && chalecoConfig.activo),
+        kg: clampChalecoKg(chalecoConfig ? chalecoConfig.kg : 10)
+      }
+    };
+    localStorage.setItem(ACTIVE_WOD_KEY, JSON.stringify(snap));
+  } catch (e) {}
+}
+
+function limpiarEstadoEntrenoActivo() {
+  try {
+    localStorage.removeItem(ACTIVE_WOD_KEY);
+  } catch (e) {}
+}
+
+function cargarEstadoEntrenoActivo() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_WOD_KEY);
+    if (!raw) return null;
+    const snap = JSON.parse(raw);
+    if (!snap || typeof snap !== "object" || !Array.isArray(snap.ejercicios) || snap.ejercicios.length === 0) {
+      limpiarEstadoEntrenoActivo();
+      return null;
+    }
+    if (!snap.savedAt || (Date.now() - snap.savedAt) > ACTIVE_WOD_MAX_AGE_MS) {
+      limpiarEstadoEntrenoActivo();
+      return null;
+    }
+    return snap;
+  } catch (e) {
+    limpiarEstadoEntrenoActivo();
+    return null;
+  }
+}
+
+function comprobarEntrenoPendiente() {
+  const snap = cargarEstadoEntrenoActivo();
+  if (!snap) return false;
+  const sub = document.getElementById("resume-wod-sub");
+  if (sub) {
+    const nEj = snap.ejercicios.length;
+    const idxShow = Math.min(nEj, (snap.wmIdx || 0) + 1);
+    const unidadRonda = snap.wmFormato === "SERIES" ? "Serie" : "Ronda";
+    const tiempoTxt = formatTime(snap.wmSegs || 0);
+    const estadoTxt = snap.wmInPrep
+      ? "Cuenta atrás inicial"
+      : snap.wmInRest
+        ? `Descanso (${formatTime(snap.wmRestRem || 0)} rest.)`
+        : `${unidadRonda} ${snap.wmRonda || 1} · Ej. ${idxShow}/${nEj} · ${tiempoTxt}`;
+    sub.innerText = `${snap.titulo || "Entrenamiento"} (${estadoTxt}). Se pausó al cerrarse la app. ¿Quieres continuar donde lo dejaste?`;
+  }
+  const modal = document.getElementById("resume-wod-modal");
+  if (modal) {
+    modal.style.display = "flex";
+    return true;
+  }
+  return false;
+}
+
+function descartarEntrenoGuardado() {
+  limpiarEstadoEntrenoActivo();
+  const modal = document.getElementById("resume-wod-modal");
+  if (modal) modal.style.display = "none";
+}
+
+function reanudarEntrenoGuardado() {
+  const snap = cargarEstadoEntrenoActivo();
+  const modal = document.getElementById("resume-wod-modal");
+  if (modal) modal.style.display = "none";
+  if (!snap) return;
+
+  const objs = snap.ejercicios
+    .map(n => EJERCICIOS.find(e => e.nombre === n))
+    .filter(Boolean);
+  if (objs.length === 0) {
+    limpiarEstadoEntrenoActivo();
+    return;
+  }
+
+  initAudio();
+  adquirirWakeLock();
+
+  sesionPlanEnCurso = snap.sesionPlanEnCurso || null;
+  modoExpressActivo = Boolean(snap.modoExpressActivo);
+  if (snap.chaleco) {
+    chalecoConfig = {
+      activo: Boolean(snap.chaleco.activo),
+      kg: clampChalecoKg(snap.chaleco.kg)
+    };
+    guardarChaleco();
+    sincronizarUIChaleco();
+  }
+
+  const fmtRestaurar = snap.rawFmt || snap.wmFormato || "EMOM";
+  aplicarConfigWod(fmtRestaurar, snap.wmConfig || {});
+  const cantSel = document.getElementById("cantidad");
+  if (cantSel && [...cantSel.options].some(o => parseInt(o.value, 10) === objs.length)) {
+    cantSel.value = String(objs.length);
+  }
+  rutinaActual = objs;
+  renderRutina();
+
+  wmFormato = snap.wmFormato || (fmtRestaurar === "SUPERSERIES" ? "SERIES" : fmtRestaurar);
+  wmConfig = snap.wmConfig || getWodConfigActual();
+  wmSegs = Math.max(0, parseInt(snap.wmSegs || 0, 10));
+  wmPaused = false;
+  wmIdx = Math.max(0, Math.min(rutinaActual.length - 1, parseInt(snap.wmIdx || 0, 10)));
+  wmRonda = Math.max(1, parseInt(snap.wmRonda || 1, 10));
+  wmEjCompletados = Math.max(0, parseInt(snap.wmEjCompletados || 0, 10));
+  wmInRest = Boolean(snap.wmInRest);
+  wmRestRem = Math.max(0, parseInt(snap.wmRestRem || 0, 10));
+  wmEmomDoneMin = Boolean(snap.wmEmomDoneMin);
+  wmInPrep = Boolean(snap.wmInPrep);
+  wmPrepRem = Math.max(0, parseInt(snap.wmPrepRem || 0, 10));
+  wmCompleted = false;
+  ultimoRegistroWOD = null;
+  wodYaGuardadoEnLog = false;
+
+  document.getElementById("wm-summary-box").style.display = "none";
+  document.getElementById("wm-notes-input").value = "";
+  document.getElementById("wm-saved-msg").innerText = "";
+  document.getElementById("wm-format-title").innerText = getWodTitle();
+  document.getElementById("wm-pause-btn").style.display = "block";
+  document.getElementById("wm-pause-btn").innerText = "Pausar";
+  document.getElementById("wm-next-btn").style.display = "block";
+  document.getElementById("workout-mode").style.display = "flex";
+  document.body.style.overflow = "hidden";
+
+  beep(820, 0.14, 50);
+  renderWMCard();
+  updateWMTimer();
+  guardarEstadoEntrenoActivo();
+
+  clearInterval(wmInt);
+  wmLastTickMs = Date.now();
+  wmInt = setInterval(tickWorkoutMode, 250);
+}
 
 let pendienteIniciarWod = false;
 
@@ -4694,6 +4878,7 @@ function iniciarModoEntreno(omitirPregunta = false) {
   beep(740, 0.14, 50);
   renderWMCard();
   updateWMTimer();
+  guardarEstadoEntrenoActivo();
 
   clearInterval(wmInt);
   wmLastTickMs = Date.now();
@@ -4760,6 +4945,9 @@ function tickWorkoutMode() {
   for (let i = 0; i < elapsed && !wmPaused && !wmCompleted; i++) {
     stepWorkoutSecond(i < elapsed - 1);
   }
+  if (!wmCompleted && (wmSegs % 3 === 0 || wmInRest || wmInPrep)) {
+    guardarEstadoEntrenoActivo();
+  }
 }
 
 function cerrarModoEntreno(forzar = false) {
@@ -4768,6 +4956,7 @@ function cerrarModoEntreno(forzar = false) {
   }
   clearInterval(wmInt);
   wmInt = null;
+  limpiarEstadoEntrenoActivo();
   liberarWakeLock();
   document.getElementById("workout-mode").style.display = "none";
   document.body.style.overflow = "";
@@ -4788,12 +4977,14 @@ function toggleWMPause() {
   wmPaused = !wmPaused;
   wmLastTickMs = Date.now();
   document.getElementById("wm-pause-btn").innerText = wmPaused ? "Reanudar" : "Pausar";
+  guardarEstadoEntrenoActivo();
   beep(660, 0.12, 40);
 }
 
 function finalizarWOD(titulo) {
   wmCompleted = true;
   clearInterval(wmInt);
+  limpiarEstadoEntrenoActivo();
   liberarWakeLock();
   beep(520, 0.45, 200);
   const vestTag = chalecoConfig.activo ? ` [Chaleco ${clampChalecoKg(chalecoConfig.kg)} kg]` : "";
@@ -5005,6 +5196,7 @@ function onWMStageTap() {
 }
 
 function renderWMCard() {
+  guardarEstadoEntrenoActivo();
   const total = rutinaActual.length;
   const stage = document.getElementById("wm-stage");
   const imgEl = document.getElementById("wm-img");
@@ -9425,7 +9617,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.104",
+    version: "9.105",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -9816,7 +10008,9 @@ function onImagenesEjerciciosListas() {
 }
 
 if (planActivo) cambiarTab("plan");
-abrirBienvenida(false);
+if (!comprobarEntrenoPendiente()) {
+  abrirBienvenida(false);
+}
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => {
