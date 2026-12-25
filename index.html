@@ -2447,14 +2447,14 @@
       </div>
     </div>
     <div id="plan-objetivo-hint" class="plan-obj-hint">
-      <strong>&#128293; Estructura Journey HYROX (5 días · Carrera Z2 / Larga en D5):</strong><br>
-      D1: Torso, Tracción &amp; Carry (Series fuerza sem. impares / For Time sem. pares · piernas frescas) &bull; D2: &#127939; Carrera Calidad / Compromised &bull; D3: Pierna, Wall Balls &amp; Bisagra (24-32') &bull; D4: Simulación HYROX 6 estaciones (28-40') &bull; D5: &#127939; Carrera Base Z2 / Tirada Larga.<br>
-      <em>Benchmark Mini-HYROX (7 rondas) el Día 4 de Sem. 6 (8 sem) o Sem. 10 (12 sem) con descarga previa. Última semana = &#127937; Taper y Día de Carrera (D4 descanso, D5 carrera). Ambos días de carrera incluyen cambio a &#128692; Bici Estática.</em>
+      <strong>&#128293; Estructura Journey HYROX (5 días · Piernas frescas para D2 y D5):</strong><br>
+      D1: Torso Fuerza, Tracción &amp; Carry (Series / For Time · piernas frescas) &bull; D2: &#127939; Carrera Calidad / Compromised &bull; D3: Simulación HYROX 6 estaciones (28-40') &bull; D4: Tracción, Empuje &amp; Agarre HYROX (Superseries A/B / EMOM · sin pierna) &bull; D5: &#127939; Carrera Base Z2 / Tirada Larga.<br>
+      <em>Benchmark Mini-HYROX (7 rondas) el Día 3 de Sem. 6 (8 sem) o Sem. 10 (12 sem) con descarga previa. Última semana = &#127937; Taper y Día de Carrera (D4 descanso, D5 carrera). Ambos días de carrera incluyen cambio a &#128692; Bici Estática.</em>
     </div>
     <div id="plan-objetivo-hint-fuerza" class="plan-obj-hint fuerza">
       <strong>&#128170; Journey Fuerza e Hipertrofia (8 o 12 semanas · Series + Superseries A/B):</strong><br>
-      Los días de <strong>Fuerza (D1 y D2 en 4-5d; D1 y D3 en 3d)</strong> trabajan por <strong>series completas con descanso real (90-120 s)</strong>; los días de <strong>Hipertrofia (D3 y D4 en 4-5d; D2 en 3d)</strong> usan <strong>Superseries A/B</strong> emparejando antagonistas para ganar densidad y ahorrar tiempo.<br>
-      <em>3 días = Full Body Fuerza/Hipertrofia &bull; 4 días = Torso / Pierna 2x/sem &bull; 5 días = Torso / Pierna + &#127939; Carrera Z2 / &#128692; Bici Estática.</em>
+      Los días de <strong>Fuerza (D1 y D2 en 4-5d; D1 y D3 en 3d)</strong> trabajan por <strong>series completas con descanso real (90-120 s)</strong>; los días de <strong>Hipertrofia (D3 y D4 en 4-5d; D2 en 3d)</strong> usan <strong>Superseries A/B</strong> emparejando antagonistas.<br>
+      <em>3 días = Full Body &bull; 4-5 días = Pierna / Torso / Pierna / Torso (llegas con 48 h de piernas frescas al Día 5 de &#127939; Carrera Z2 / &#128692; Bici Estática).</em>
     </div>
     <div id="plan-objetivo-hint-basicos" class="plan-obj-hint basicos">
       <strong>&#129521; Journey Básicos (8 o 12 semanas · Series de Fuerza + Circuitos):</strong><br>
@@ -2487,7 +2487,7 @@
     <div id="plan-objetivo-hint-kb" class="plan-obj-hint kb">
       <strong>&#128276; Journey Kettlebell Hardstyle &amp; Potencia (1 y 2 KB · 8 o 12 semanas):</strong><br>
       Programa específico para tus 67 ejercicios de kettlebell: combina <strong>Grinds pesados</strong> en Series y Superseries A/B (<em>Presses, Front/Goblet Squat, Remos, Deadlifts, Carries y Windmills</em>) con <strong>Balísticos de potencia</strong> en EMOM/AMRAP (<em>Swings, Cleans, High Pull y Snatches</em>).<br>
-      <em>3 días = Full Body Hardstyle &bull; 4 días = Grinds / Pierna / Balísticos / Superseries &amp; Carry &bull; 5 días añade Carrera Base Z2 / Bici Estática.</em>
+      <em>3 días = Full Body Hardstyle &bull; 4 días = Grinds Torso / Pierna / Balísticos / Superseries Torso &amp; Carry (sin pierna el D4) &bull; 5 días añade Carrera Base Z2 / Bici Estática.</em>
     </div>
     <button type="button" class="btn-start-wod" style="margin-top:14px;" onclick="crearNuevoPlan()">&#128640; Crear Mi Plan</button>
   </div>
@@ -6733,21 +6733,25 @@ function getProgsExcluidasParaSesion(plan, sesion) {
   if (plan.objetivo === "BARRA_ANILLAS") {
     if (plan.dias >= 4) {
       if (sesion.dia === 1) {
+        // D1 Torso Fuerza: Empuje + Tracción + Core barra
         excl.add("pierna_bw");
         excl.add("bisagra_anillas");
         excl.add("core_bw");
       } else if (sesion.dia === 2) {
+        // D2 Tren Inferior: Pierna + Bisagra anillas + Core suelo
         excl.add("empuje_bw");
         excl.add("empuje_anillas");
         excl.add("traccion_barra");
         excl.add("core_barra");
       } else if (sesion.dia === 3) {
+        // D3 Acondicionamiento Gimnástico: libre sin repetir anclas de D1/D2
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      } else {
+        // D4 Superseries Anillas Torso: Empuje anillas + Tracción barra/anillas
         excl.add("pierna_bw");
         excl.add("bisagra_anillas");
         excl.add("core_barra");
         excl.add("empuje_bw");
-      } else {
-        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
       }
       return excl;
     } else {
@@ -6797,23 +6801,26 @@ function getProgsExcluidasParaSesion(plan, sesion) {
   if (plan.objetivo === "FUERZA_HIPERTROFIA") {
     if (plan.dias >= 4) {
       if (sesion.dia === 1) {
-        // D1 Torso Fuerza: Empuje (suelo/KB/anillas) + Core suelo
+        // D1 Tren Inferior Fuerza: Pierna + Bisagra (KB/anillas)
+        excl.add("empuje_bw");
+        excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("traccion_barra");
-        excl.add("pierna_bw");
-        excl.add("pierna_kb");
-        excl.add("bisagra_kb");
-        excl.add("bisagra_anillas");
+        excl.add("core_bw");
         excl.add("core_barra");
       } else if (sesion.dia === 2) {
-        // D2 Tren Inferior Fuerza: Pierna + Bisagra (KB/anillas)
-        excl.add("empuje_bw");
-        excl.add("empuje_kb");
-        excl.add("empuje_anillas");
+        // D2 Torso Fuerza: Empuje (suelo/KB/anillas) + Core suelo
         excl.add("traccion_barra");
-        excl.add("core_bw");
+        excl.add("pierna_bw");
+        excl.add("pierna_kb");
+        excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
         excl.add("core_barra");
       } else if (sesion.dia === 3) {
-        // D3 Torso Hipertrofia (Superseries): Tracción barra/anillas + Core barra
+        // D3 Tren Inferior Hipertrofia (Superseries): variantes complementarias sin repetir D1
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      } else {
+        // D4 Torso Hipertrofia (Superseries): Tracción barra/anillas + Core barra
         excl.add("empuje_bw");
         excl.add("empuje_kb");
         excl.add("empuje_anillas");
@@ -6822,9 +6829,6 @@ function getProgsExcluidasParaSesion(plan, sesion) {
         excl.add("bisagra_kb");
         excl.add("bisagra_anillas");
         excl.add("core_bw");
-      } else {
-        // D4 Tren Inferior & Cadena Posterior: variantes complementarias sin repetir D2
-        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
       }
       return excl;
     } else {
@@ -7397,7 +7401,7 @@ function getFaseSemana(sem, totalSemanas, objetivoOverride = null) {
 
   if (obj === "HYROX") {
     if (tot === 8) {
-      // 8 sem HYROX: 2 Base -> 2 Carga -> Sem 5 Pico Máximo -> Sem 6 Ensayo General (volumen controlado + Benchmark D4) -> Sem 7 Taper 1 -> Sem 8 Carrera
+      // 8 sem HYROX: 2 Base -> 2 Carga -> Sem 5 Pico Máximo -> Sem 6 Ensayo General (volumen controlado + Benchmark D3) -> Sem 7 Taper 1 -> Sem 8 Carrera
       if (sem <= 2) return { nombre: "Base Técnica", deltaVol: 0, desc: "2 semanas de adaptación y técnica" };
       if (sem <= 4) return { nombre: "Carga Progresiva", deltaVol: 1, desc: "Subida sostenida de volumen y especificidad" };
       if (sem === 5) return { nombre: "Pico de Exigencia", deltaVol: 2, desc: "Máximo estímulo específico del ciclo" };
@@ -7498,20 +7502,20 @@ function getSesionCarreraHyrox(sem, totalSemanas, tipo) {
     // Pico (deltaVol === 2): Compromised Run específico HYROX
     return { titulo: "🏃 Carrera Calidad: Compromised HYROX Pico", desc: "10' calentamiento + 5x(16 zancadas / 8 burpees paso + 800 m ritmo HYROX · desc. 2' caminando) + 5' trote" };
   }
-  // tipo === "BASE" (Día 5 — Carrera Base Z2 / Tirada Larga tras la Simulación D4)
+  // tipo === "BASE" (Día 5 — Carrera Base Z2 / Tirada Larga con 48 h de piernas frescas tras la Simulación D3)
   if (fase.deltaVol === -1) {
     return { titulo: "🏃 Carrera Base: Trote Regenerativo Z2", desc: "25-30 min muy suaves en Zona 2 para asimilar carga y soltar piernas" };
   }
   if (fase.esSemanaBenchmark) {
-    return { titulo: "🏃 Carrera Base: Rodaje Suave Z2 (Post-Benchmark)", desc: "25-30 min muy suaves en Zona 2 (conversacional) para soltar piernas tras el Benchmark del Día 4 (o bici si hay carga)" };
+    return { titulo: "🏃 Carrera Base: Rodaje Suave Z2 (Post-Benchmark)", desc: "25-30 min muy suaves en Zona 2 (conversacional) para soltar piernas tras el Benchmark del Día 3 (o bici si hay carga)" };
   }
   if (fase.deltaVol === 0) {
-    return { titulo: "🏃 Carrera Base: Rodaje Z2", desc: "35-40 min continuos en Zona 2 estricta (ritmo conversacional, base mitocondrial · bici si notas piernas cargadas)" };
+    return { titulo: "🏃 Carrera Base: Rodaje Z2", desc: "35-40 min continuos en Zona 2 estricta (ritmo conversacional, base mitocondrial · piernas frescas tras D4 de torso)" };
   }
   if (fase.deltaVol === 1) {
-    return { titulo: "🏃 Carrera Base: Tirada Z2 Continua", desc: "45 min en Zona 2 estricta tras la Simulación del Día 4 (sin apretar; pasa a bici si notas sóleo/Aquiles cargados)" };
+    return { titulo: "🏃 Carrera Base: Tirada Z2 Continua", desc: "45 min en Zona 2 estricta (48 h tras la Simulación D3; pasa a bici si notas sóleo/Aquiles cargados)" };
   }
-  return { titulo: "🏃 Carrera Base: Tirada Larga Z2", desc: "50-55 min constantes en Zona 2 estricta (motor aeróbico específico 8 km HYROX; pasa a bici si notas carga tras el Día 4)" };
+  return { titulo: "🏃 Carrera Base: Tirada Larga Z2", desc: "50-55 min constantes en Zona 2 estricta (motor aeróbico específico 8 km HYROX · 48 h tras D3; bici si notas carga)" };
 }
 
 function getSesionBiciHyrox(sem, totalSemanas, tipo) {
@@ -7546,7 +7550,7 @@ function getSesionBiciHyrox(sem, totalSemanas, tipo) {
     return { titulo: "🚴 Bici Base: Rodaje Regenerativo Z2", desc: "30-35 min muy suaves en Zona 2 (resistencia baja, 80-85 rpm)" };
   }
   if (fase.esSemanaBenchmark) {
-    return { titulo: "🚴 Bici Base: Rodaje Suave Z2 (Post-Benchmark)", desc: "30 min muy suaves en Zona 2 (resistencia baja, 85 rpm) para soltar piernas tras el Benchmark del Día 4" };
+    return { titulo: "🚴 Bici Base: Rodaje Suave Z2 (Post-Benchmark)", desc: "30 min muy suaves en Zona 2 (resistencia baja, 85 rpm) para soltar piernas tras el Benchmark del Día 3" };
   }
   if (fase.deltaVol === 0) {
     return { titulo: "🚴 Bici Base: Rodaje Z2", desc: "40-45 min continuos en Zona 2 (resistencia media-baja, 80-90 rpm)" };
@@ -7853,6 +7857,7 @@ function onPlanObjetivoChange() {
 function adaptarRutinaHyroxModerado(nombres, eq) {
   const mapMod = {
     "Pull Ups": "Inverted Rows",
+    "Ring Dips": "Ring Push Ups",
     "Toes To Bar": "Shoulder Taps",
     "Pike Push Ups": "Decline Push Up",
     "V-Sit Kickouts": "Shoulder Taps",
@@ -7884,31 +7889,28 @@ function adaptarRutinaHyroxModerado(nombres, eq) {
 function getRutinaFijaHyrox(eq, blk, dia, esTaper = false, nivel = "EXIGENTE") {
   const b = Math.max(1, Math.min(3, blk || 1));
   const esMod = (nivel === "MODERADO");
-  // Simulación HYROX ahora en Día 4 -> usa las rutinas de la tabla 5 (compatible con sesiones antiguas en Día 5)
-  const d = (dia === 4) ? 5 : dia;
+  // D1: Torso Fuerza | D3: Simulación HYROX (compatibilidad: sesiones antiguas en D5 -> D3) | D4: Torso & Agarre sin pierna
+  const d = (dia === 5) ? 3 : dia;
 
   let res = null;
   if (eq === "Peso Corporal / Cardio") {
     if (esTaper) res = ["Burpees", "Bodyweight Squats", "Push Ups", "Lunge"];
     else {
-      // D1: Torso, Empuje & Core (piernas en reposo antes de D2 Calidad)
-      // D3: Pierna & Cadena Posterior (Wall Balls/Sled Push/Lunges/Bisagra)
-      // D4 (tabla 5): Simulación HYROX (orden PHA alternando tren superior e inferior)
       const mapBW = {
         1: {
           1: ["Push Ups", "Plank", "Crossover Push Ups", "Side Plank"],
-          3: ["Bodyweight Squats", "Single Leg Hip Thrusts", "Lunge", "Prone Back Extension"],
-          5: ["Burpees", "Push Ups", "Bodyweight Squats", "Lateral Beast Crawls", "Single Leg Hip Thrusts"]
+          3: ["Burpees", "Push Ups", "Bodyweight Squats", "Lateral Beast Crawls", "Single Leg Hip Thrusts"],
+          4: ["Diamond Push Ups", "Prone Back Extension", "Decline Push Up", "Shoulder Taps"]
         },
         2: {
           1: ["Decline Push Up", "Shoulder Taps", "Diamond Push Ups", "Side Plank With Rotation"],
-          3: ["Bulgarian Split Squats", "Single Leg Hip Thrusts", "Step Up To Knee Drive", "Prone Back Extension"],
-          5: ["Burpees", "Decline Push Up", "Bulgarian Split Squats", "Spider Man Crawls", "Step Up To Knee Drive"]
+          3: ["Burpees", "Decline Push Up", "Bulgarian Split Squats", "Spider Man Crawls", "Step Up To Knee Drive"],
+          4: ["Crossover Push Ups", "Prone Back Extension", "Push Ups", "Lateral Beast Crawls"]
         },
         3: {
           1: ["Pike Push Ups", "V-Sit Kickouts", "Decline Push Up", "Side Plank With Rotation"],
-          3: ["Bulgarian Split Squats", "Single Leg Hip Thrusts", "High Step Ups", "Prone Back Extension"],
-          5: ["Burpees", "Crossover Push Ups", "Bulgarian Split Squats", "Lateral Beast Crawls", "High Step Ups"]
+          3: ["Burpees", "Crossover Push Ups", "Bulgarian Split Squats", "Lateral Beast Crawls", "High Step Ups"],
+          4: ["Diamond Push Ups", "Prone Back Extension", "Crossover Push Ups", "Spider Man Crawls"]
         }
       };
       res = (mapBW[b] && mapBW[b][d]) ? mapBW[b][d] : mapBW[1][1];
@@ -7919,18 +7921,18 @@ function getRutinaFijaHyrox(eq, blk, dia, esTaper = false, nivel = "EXIGENTE") {
       const mapBWA = {
         1: {
           1: ["Ring Rows", "Push Ups", "Chin Ups", "Dead Hang"],
-          3: ["Bodyweight Squats", "Ring Glute Bridge", "Lunge", "Side Plank"],
-          5: ["Burpees", "Ring Rows", "Lunge", "Push Ups", "Ring Glute Bridge", "Dead Hang"]
+          3: ["Burpees", "Ring Rows", "Lunge", "Push Ups", "Ring Glute Bridge", "Dead Hang"],
+          4: ["Inverted Rows", "Ring Push Ups", "Ring Face Pulls", "Hanging Knee Raises"]
         },
         2: {
           1: ["Chin Ups", "Ring Push Ups", "Inverted Rows", "Hanging Leg Raises"],
-          3: ["Bulgarian Split Squats", "Ring Hamstring Curls", "Step Up To Knee Drive", "Side Plank With Rotation"],
-          5: ["Burpees", "Chin Ups", "Bulgarian Split Squats", "Decline Push Up", "Ring Hamstring Curls", "Spider Man Crawls"]
+          3: ["Burpees", "Chin Ups", "Bulgarian Split Squats", "Decline Push Up", "Ring Hamstring Curls", "Spider Man Crawls"],
+          4: ["Pull Ups", "Ring Dips", "Ring Rows", "Dead Hang"]
         },
         3: {
           1: ["Pull Ups", "Pike Push Ups", "Inverted Rows On Dip Bar", "Toes To Bar"],
-          3: ["Bulgarian Split Squats", "Ring Hamstring Curls", "High Step Ups", "Hanging Leg Raises"],
-          5: ["Burpees", "Pull Ups", "Bulgarian Split Squats", "Ring Push Ups", "Ring Hamstring Curls", "Dead Hang"]
+          3: ["Burpees", "Pull Ups", "Bulgarian Split Squats", "Ring Push Ups", "Ring Hamstring Curls", "Dead Hang"],
+          4: ["Chin Ups", "Ring Dips", "Ring Face Pulls", "Ring Ab Rollouts"]
         }
       };
       res = (mapBWA[b] && mapBWA[b][d]) ? mapBWA[b][d] : mapBWA[1][1];
@@ -7941,18 +7943,18 @@ function getRutinaFijaHyrox(eq, blk, dia, esTaper = false, nivel = "EXIGENTE") {
       const map1KB = {
         1: {
           1: ["Alternating Rows", "Push Ups On Kettlebells", "Single Arm Row", "Single Arm Farmer Carry"],
-          3: ["Goblet Squat", "Deadlifts", "Kettlebell Lunge", "2 Handed Kettlebell Swings"],
-          5: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat", "Single Arm Farmer Carry"]
+          3: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat", "Single Arm Farmer Carry"],
+          4: ["Renegade Rows", "Single Arm Press", "High Pull", "Around The World"]
         },
         2: {
           1: ["Single Arm Row", "Single Arm Push Press", "Alternating Rows", "Single Arm Farmer Carry With Bands"],
-          3: ["Goblet Squat Press Outs", "2 Handed Kettlebell Swings", "Tactical Lunge", "Single Leg Deadlifts With One Kettlebell"],
-          5: ["Burpees", "Single Arm Row", "Tactical Lunge", "Hand To Hand Swings", "Goblet Squat Press Outs", "Single Arm Farmer Carry"]
+          3: ["Burpees", "Single Arm Row", "Tactical Lunge", "Hand To Hand Swings", "Goblet Squat Press Outs", "Single Arm Farmer Carry"],
+          4: ["Renegade Rows", "Alternating Floor Press", "Single Arm Cleans", "Half Kneeling Windmill"]
         },
         3: {
           1: ["Alternating Rows", "Push Press", "High Pull", "Single Arm Farmer Carry With Bands"],
-          3: ["Goblet Squat Press Outs", "Romanian Deadlifts", "Kettlebell Lunge", "Single Arm Swings"],
-          5: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat Press Outs", "Single Arm Farmer Carry"]
+          3: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat Press Outs", "Single Arm Farmer Carry"],
+          4: ["Single Arm Row", "One Arm Kettlebell Bench Press", "Gorilla Cleans", "Single Arm Farmer Carry"]
         }
       };
       res = (map1KB[b] && map1KB[b][d]) ? map1KB[b][d] : map1KB[1][1];
@@ -7963,41 +7965,41 @@ function getRutinaFijaHyrox(eq, blk, dia, esTaper = false, nivel = "EXIGENTE") {
       const mapKB = {
         1: {
           1: ["Alternating Rows", "Push Ups On Kettlebells", "Double Kettlebell Row", "Single Arm Farmer Carry"],
-          3: ["Goblet Squat", "Deadlifts", "Kettlebell Lunge", "2 Handed Kettlebell Swings"],
-          5: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Alternating Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Goblet Squat", "Double Kettlebell Farmer Carry"],
+          4: ["Renegade Rows", "See-Saw Press", "Single Arm Row", "Double Kettlebell Farmer Carry"]
         },
         2: {
           1: ["Double Kettlebell Row", "Single Arm Push Press", "High Pull", "Single Arm Farmer Carry With Bands"],
-          3: ["Front Squat", "2 Handed Kettlebell Swings", "Tactical Lunge", "Single Leg Deadlifts (2 Kettlebells)"],
-          5: ["Burpees", "Double Kettlebell Row", "Tactical Lunge", "Hand To Hand Swings", "Front Squat", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Double Kettlebell Row", "Tactical Lunge", "Hand To Hand Swings", "Front Squat", "Double Kettlebell Farmer Carry"],
+          4: ["Alternating Rows", "Double Kb Overhead Press", "Double Kettlebell Cleans", "Double Farmer Carry"]
         },
         3: {
           1: ["Double Kettlebell Row", "Double Kb Overhead Press", "Double Kettlebell Cleans", "Single Arm Farmer Carry With Bands"],
-          3: ["Front Squat", "Romanian Deadlifts", "Kettlebell Lunge", "Hand To Hand Swings"],
-          5: ["Burpees", "Double Kettlebell Row", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Front Squat", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Double Kettlebell Row", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Front Squat", "Double Kettlebell Farmer Carry"],
+          4: ["Renegade Rows", "See-Saw Press", "High Pull", "Double Kettlebell Farmer Carry"]
         }
       };
       res = (mapKB[b] && mapKB[b][d]) ? mapKB[b][d] : mapKB[1][1];
     }
   } else {
-    // ALL (KB + Peso Corporal + Wall Ball): Programación HYROX completa sin interferencia pierna->calidad
+    // ALL (KB + Peso Corporal + Wall Ball): D1 Torso Fuerza | D3 Simulación HYROX | D4 Torso & Agarre sin pierna
     if (esTaper) res = ["Burpees", "Push Ups", "Wall Balls", "Kettlebell Lunge"];
     else {
       const mapALL = {
         1: {
           1: ["Alternating Rows", "Push Ups", "Inverted Rows", "Single Arm Farmer Carry"],
-          3: ["Wall Balls", "Deadlifts", "Kettlebell Lunge", "2 Handed Kettlebell Swings"],
-          5: ["Burpees", "Inverted Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Wall Balls", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Inverted Rows", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Wall Balls", "Double Kettlebell Farmer Carry"],
+          4: ["Ring Rows", "Push Ups On Kettlebells", "Chin Ups", "Double Kettlebell Farmer Carry"]
         },
         2: {
           1: ["Double Kettlebell Row", "Push Ups On Kettlebells", "Pull Ups", "Single Arm Farmer Carry With Bands"],
-          3: ["Wall Balls", "2 Handed Kettlebell Swings", "Tactical Lunge", "Around The World"],
-          5: ["Burpees", "Alternating Rows", "Tactical Lunge", "Hand To Hand Swings", "Wall Balls", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Alternating Rows", "Tactical Lunge", "Hand To Hand Swings", "Wall Balls", "Double Kettlebell Farmer Carry"],
+          4: ["Ring Rows", "Ring Push Ups", "Single Arm Row", "Dead Hang"]
         },
         3: {
           1: ["Double Kettlebell Row", "Push Press", "Pull Ups", "Single Arm Farmer Carry With Bands"],
-          3: ["Wall Balls", "Romanian Deadlifts", "Kettlebell Lunge", "Single Arm Swings"],
-          5: ["Burpees", "Pull Ups", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Wall Balls", "Double Kettlebell Farmer Carry"]
+          3: ["Burpees", "Pull Ups", "Kettlebell Lunge", "2 Handed Kettlebell Swings", "Wall Balls", "Double Kettlebell Farmer Carry"],
+          4: ["Chin Ups", "Ring Dips", "Alternating Rows", "Double Kettlebell Farmer Carry"]
         }
       };
       res = (mapALL[b] && mapALL[b][d]) ? mapALL[b][d] : mapALL[1][1];
@@ -8014,6 +8016,7 @@ function getPlantillasHyrox(eq) {
     fmt: "SERIES",
     enf: sinBarraNiKB ? "Empuje (Hombro / Pecho)" : "Tracción / Potencia",
     cant: 4,
+    esSimulacion: false,
     etiqueta: sinBarraNiKB
       ? "HYROX Torso Fuerza, Empuje & Core (Piernas frescas para D2)"
       : "HYROX Torso Fuerza, Tracción & Carry (Sled Pull / Remo / Farmers · Piernas frescas)",
@@ -8022,17 +8025,6 @@ function getPlantillasHyrox(eq) {
   };
 
   const d3 = {
-    fmt: "EMOM",
-    enf: "Pierna (Sentadilla / Zancada)",
-    cant: 4,
-    etiqueta: sinBarraNiKB
-      ? "HYROX Pierna & Cadena Posterior (Sentadillas / Zancadas / Glúteo)"
-      : "HYROX Pierna, Wall Balls & Bisagra (Wall Balls / Sled Push / Zancadas / Ski)",
-    patrones: null,
-    warmupTipo: "LOWER"
-  };
-
-  const d4 = {
     fmt: "FORTIME",
     enf: "FULL",
     cant: sinBarraNiKB ? 5 : 6,
@@ -8042,6 +8034,18 @@ function getPlantillasHyrox(eq) {
       : "Simulación HYROX (Burpees + Wall Balls + 4 Estaciones)",
     patrones: null,
     warmupTipo: "FULL"
+  };
+
+  const d4 = {
+    fmt: "SUPERSERIES",
+    enf: sinBarraNiKB ? "Empuje (Hombro / Pecho)" : "Tracción / Potencia",
+    cant: 4,
+    esSimulacion: false,
+    etiqueta: sinBarraNiKB
+      ? "HYROX Empuje, Core & Resistencia (Sin pierna · Piernas frescas para D5)"
+      : "HYROX Tracción, Empuje & Agarre · Superseries A/B (Sin pierna · Piernas frescas para D5)",
+    patrones: null,
+    warmupTipo: "UPPER"
   };
 
   const taperD1 = {
@@ -8418,34 +8422,9 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
   const soloBW = (eq === "Peso Corporal / Cardio" || eq === "BODYWEIGHT_ALL");
 
   if (dias >= 4) {
-    // 4 y 5 días: Split Torso / Pierna 2x/semana 100% formato Series (descanso real 90-120s)
-    // D4 enfatiza cadena posterior y carry para proteger cuádriceps si hay Carrera Z2 en D5
-    const d1 = sinBarra
-      ? {
-          fmt: "SERIES",
-          enf: "Empuje (Hombro / Pecho)",
-          cant: 4,
-          etiqueta: "Torso Fuerza (Empuje + Core)",
-          patrones: [
-            { cat: "Empuje (Hombro / Pecho)", n: 2 },
-            { cat: "Core / Estabilidad / Carry", n: 2 }
-          ],
-          warmupTipo: "UPPER"
-        }
-      : {
-          fmt: "SERIES",
-          enf: "Empuje (Hombro / Pecho)",
-          cant: 4,
-          etiqueta: "Torso Fuerza (Empuje + Tracción + Core)",
-          patrones: [
-            { cat: "Empuje (Hombro / Pecho)", n: 2 },
-            { cat: "Tracción / Potencia", n: 1 },
-            { cat: "Core / Estabilidad / Carry", n: 1 }
-          ],
-          warmupTipo: "UPPER"
-        };
-
-    const d2 = soloBW
+    // 4 y 5 días: Split Pierna / Torso 2x/semana (SERIES en Fuerza D1-D2, SUPERSERIES A/B en Hipertrofia D3-D4)
+    // D4 es 100% Torso para llegar con 48 h de piernas frescas al Día 5 de Carrera Z2 / Bici
+    const d1 = soloBW
       ? {
           fmt: "SERIES",
           enf: "Pierna (Sentadilla / Zancada)",
@@ -8470,33 +8449,32 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
           warmupTipo: "LOWER"
         };
 
-    const d3 = sinBarra
+    const d2 = sinBarra
       ? {
-          fmt: "SUPERSERIES",
+          fmt: "SERIES",
           enf: "Empuje (Hombro / Pecho)",
           cant: 4,
-          etiqueta: "Torso Hipertrofia · Superseries A/B (Empuje + Cadena Post. + Core)",
+          etiqueta: "Torso Fuerza (Empuje + Core)",
           patrones: [
             { cat: "Empuje (Hombro / Pecho)", n: 2 },
-            { cat: "Bisagra / Cadena Posterior", n: 1 },
-            { cat: "Core / Estabilidad / Carry", n: 1 }
+            { cat: "Core / Estabilidad / Carry", n: 2 }
           ],
           warmupTipo: "UPPER"
         }
       : {
-          fmt: "SUPERSERIES",
-          enf: "Tracción / Potencia",
+          fmt: "SERIES",
+          enf: "Empuje (Hombro / Pecho)",
           cant: 4,
-          etiqueta: "Torso Hipertrofia · Superseries A/B (Tracción + Empuje + Core)",
+          etiqueta: "Torso Fuerza (Empuje + Tracción + Core)",
           patrones: [
-            { cat: "Tracción / Potencia", n: 2 },
-            { cat: "Empuje (Hombro / Pecho)", n: 1 },
+            { cat: "Empuje (Hombro / Pecho)", n: 2 },
+            { cat: "Tracción / Potencia", n: 1 },
             { cat: "Core / Estabilidad / Carry", n: 1 }
           ],
           warmupTipo: "UPPER"
         };
 
-    const d4 = soloBW
+    const d3 = soloBW
       ? {
           fmt: "SUPERSERIES",
           enf: "Pierna (Sentadilla / Zancada)",
@@ -8520,6 +8498,31 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
             { cat: "Core / Estabilidad / Carry", n: 1, preferCarryKB: true }
           ],
           warmupTipo: "LOWER"
+        };
+
+    const d4 = sinBarra
+      ? {
+          fmt: "SUPERSERIES",
+          enf: "Empuje (Hombro / Pecho)",
+          cant: 4,
+          etiqueta: "Torso Hipertrofia · Superseries A/B (Empuje + Core · Piernas frescas)",
+          patrones: [
+            { cat: "Empuje (Hombro / Pecho)", n: 2 },
+            { cat: "Core / Estabilidad / Carry", n: 2 }
+          ],
+          warmupTipo: "UPPER"
+        }
+      : {
+          fmt: "SUPERSERIES",
+          enf: "Tracción / Potencia",
+          cant: 4,
+          etiqueta: "Torso Hipertrofia · Superseries A/B (Tracción + Empuje + Core)",
+          patrones: [
+            { cat: "Tracción / Potencia", n: 2 },
+            { cat: "Empuje (Hombro / Pecho)", n: 1 },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferCarryKB: true }
+          ],
+          warmupTipo: "UPPER"
         };
 
     return [d1, d2, d3, d4];
@@ -8641,10 +8644,23 @@ function getPlantillasBarraAnillas(eq, dias) {
         warmupTipo: "LOWER"
       },
       {
+        fmt: "EMOM",
+        enf: "FULL",
+        cant: 4,
+        etiqueta: "Acondicionamiento Gimnástico & Cadena Posterior",
+        patrones: [
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "High Step Ups", "Lunge", "Bodyweight Squats"] },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Inverted Rows", "Chin Ups", "Pull Ups"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "Hanging Leg Raises", "Hanging Knee Raises", "Dead Hang"] }
+        ],
+        warmupTipo: "FULL"
+      },
+      {
         fmt: "SUPERSERIES",
         enf: "Tracción / Potencia",
         cant: 4,
-        etiqueta: "Superseries Anillas (Hipertrofia & Control)",
+        etiqueta: "Superseries Anillas Torso (Hipertrofia & Control · Sin pierna)",
         patrones: [
           { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Ring Face Pulls", "Ring Bicep Curls", "Wide Grip Pull Ups"] },
           { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Ring Tricep Extensions", "Ring Dips", "Tricep Push Ups"] },
@@ -8652,19 +8668,6 @@ function getPlantillasBarraAnillas(eq, dias) {
           { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "L-Sit Chin Ups", "Hanging Leg Raises", "Hanging Knee Raises"] }
         ],
         warmupTipo: "UPPER"
-      },
-      {
-        fmt: "EMOM",
-        enf: "FULL",
-        cant: 4,
-        etiqueta: "Acondicionamiento Gimnástico & Cadena Posterior",
-        patrones: [
-          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Ring Rows", "Inverted Rows"] },
-          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Straight Bar Dips", "Push Ups", "Decline Push Up"] },
-          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
-          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "Hanging Leg Raises", "Hanging Knee Raises", "Dead Hang"] }
-        ],
-        warmupTipo: "FULL"
       }
     ];
   }
@@ -8774,11 +8777,11 @@ function getPlantillasKettlebellPro(eq, dias) {
         fmt: "SUPERSERIES",
         enf: "Tracción / Potencia",
         cant: 4,
-        etiqueta: "Superseries Hardstyle, Tracción & Carry",
+        etiqueta: "Superseries Torso & Carry KB (Piernas frescas)",
         patrones: [
           { cat: "Tracción / Potencia", n: 1, preferNombres: prefRow },
           { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: prefPress },
-          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["2 Handed Kettlebell Swings", "Single Arm Swings", "Romanian Deadlifts"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Alternating Floor Press", "One Arm Kettlebell Bench Press", "Push Ups On Kettlebells", "Half Kneeling Overhead Tricep Extensions"] },
           { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: prefCarry, preferCarryKB: true }
         ],
         warmupTipo: "UPPER"
@@ -9013,7 +9016,7 @@ function crearNuevoPlan() {
           rpe: null,
           fecha: null
         });
-      } else if ((objetivo === "HYROX" && s === semBenchHyrox && d === 4) || (objetivo !== "HYROX" && s === semanas && d === diaBench)) {
+      } else if ((objetivo === "HYROX" && s === semBenchHyrox && d === 3) || (objetivo !== "HYROX" && s === semanas && d === diaBench)) {
         const benchCant = getBenchmarkNombres(eq, objetivo, nivelBase).length;
         sesiones.push({
           id: idCounter++,
@@ -9041,9 +9044,10 @@ function crearNuevoPlan() {
           fmt = tpl.fmt || "SERIES";
         } else if (objetivo === "HYROX") {
           if (s % 2 === 0) {
-            // Semanas pares en HYROX: D1 (Series -> For Time) y D3 pasan a For Time; D4 Simulación pasa a AMRAP
-            if (d === 1 || d === 3) fmt = "FORTIME";
-            else if (d === 4) fmt = "AMRAP";
+            // Semanas pares en HYROX: D1 -> For Time, D3 Simulación -> AMRAP, D4 Torso & Agarre -> EMOM
+            if (d === 1) fmt = "FORTIME";
+            else if (d === 3) fmt = "AMRAP";
+            else if (d === 4) fmt = "EMOM";
           }
         } else if (objetivo === "CALISTENIA_CHALECO") {
           // Días de fuerza (D1 en 3d; D1 y D2 en 4-5d) se mantienen en SERIES; rotan metabólico y resistencia
@@ -9055,9 +9059,9 @@ function crearNuevoPlan() {
             else if (d === 4) fmt = "FORTIME";
           }
         } else if (objetivo === "BARRA_ANILLAS") {
-          // Mantiene SERIES en fuerza y SUPERSERIES en hipertrofia; el día de acondicionamiento alterna EMOM / FORTIME
+          // Mantiene SERIES en fuerza y SUPERSERIES en hipertrofia; el día de acondicionamiento (D3) alterna EMOM / FORTIME
           if (dias === 3 && s % 2 === 0 && d === 3) fmt = "FORTIME";
-          else if (dias >= 4 && s % 2 === 0 && d === 4) fmt = "FORTIME";
+          else if (dias >= 4 && s % 2 === 0 && d === 3) fmt = "FORTIME";
         } else if (objetivo === "KETTLEBELL_PRO") {
           // Mantiene SERIES en Grinds; Balísticos alterna EMOM / AMRAP y Superseries alterna SUPERSERIES / FORTIME
           if (dias === 3 && s % 2 === 0) {
@@ -9192,21 +9196,28 @@ function calcularParametrosSesionPlan(plan, sesion, express = false) {
 
   // Volúmenes específicos de resistencia muscular para Journey HYROX
   if (esHyrox) {
-    const esSimulacion = Boolean(sesion.esSimulacion || (!sesion.esCarrera && (sesion.dia === 4 || sesion.dia === 5)));
+    const esSimulacion = sesion.esSimulacion !== undefined
+      ? Boolean(sesion.esSimulacion)
+      : Boolean(!sesion.esCarrera && (sesion.dia === 3 || sesion.dia === 5));
     if (esSimulacion) {
       if (sesion.formato === "AMRAP") {
         // Descarga: 24' | Base: 28' | Carga: 32' | Pico: 36' (hasta 40' con Coach+)
         const mins = Math.max(22, Math.min(40, 28 + delta * 4));
         return { mins, resumen: `AMRAP ${mins}' (Simulación)` };
       }
-      // For Time Simulación (5 estaciones): Descarga 5R | Base 6R | Carga 7R | Pico 8R
+      // For Time Simulación (5-6 estaciones): Descarga 5R | Base 6R | Carga 7R | Pico 8R
       const adj = delta >= 2 ? 2 : delta === 1 ? 1 : delta <= -1 ? -1 : 0;
       const rounds = Math.max(5, Math.min(9, 6 + adj));
       const restSec = delta >= 2 ? 15 : delta <= -1 ? 30 : 20;
       return { targetRounds: rounds, rounds, restSec, resumen: `${rounds} Rondas (${restSec}s desc.)` };
     }
-    // Días 1 y 3 (Fuerza específica de estaciones, 4 ejercicios: 24-32 min)
+    // Días 1 y 4 (Torso, Tracción, Empuje y Agarre HYROX, 4 ejercicios: 24-32 min)
     const adj = delta >= 2 ? 2 : delta === 1 ? 1 : delta <= -1 ? -1 : 0;
+    if (sesion.formato === "SUPERSERIES") {
+      const sets = Math.max(3, Math.min(5, 4 + (adj >= 2 ? 1 : adj <= -1 ? -1 : 0)));
+      const restSec = delta >= 2 ? 75 : 60;
+      return { sets, restSec, superset: true, resumen: `Superseries A/B · ${sets}x (${restSec}s desc.)` };
+    }
     if (sesion.formato === "SERIES") {
       // D1 Torso Fuerza en semanas impares: Descarga 3S (90s) | Base 4S (90s) | Carga 4S (75s) | Pico 5S (75s)
       const sets = Math.max(3, Math.min(5, 4 + (adj >= 2 ? 1 : adj <= -1 ? -1 : 0)));
@@ -10215,7 +10226,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.108",
+    version: "9.110",
     exportadoEn: new Date().toISOString(),
     data
   };
