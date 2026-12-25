@@ -240,8 +240,6 @@
     .num-stepper button:hover { background: var(--surface-hover); border-color: var(--accent-border); }
     .num-stepper input { flex: 1 1 auto; min-width: 0; width: 100%; height: 40px; padding: 8px 4px; }
 
-    .btn-row-gen { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
-
     .btn-primary {
       background: linear-gradient(180deg, #e07212, var(--accent));
       color: #ffffff;
@@ -646,27 +644,6 @@
     .wm-saved-msg { font-size: 0.78rem; color: var(--green); margin-left: 8px; font-weight: 700; }
     .wm-last-log { margin-top: 8px; font-size: 0.78rem; color: var(--muted); background: var(--subtle-bg); border-radius: 8px; padding: 8px 10px; }
 
-    .top-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
-    .btn-chip {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 6px 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      box-shadow: var(--subtle-inset);
-    }
-    .btn-chip:hover { background: var(--card-2); border-color: var(--border-strong); }
-    .btn-chip.accent { border-color: var(--accent-border); color: var(--accent); background: var(--accent-tint); }
-
     .btn-fav-inline {
       background: var(--accent-soft);
       color: var(--accent);
@@ -811,36 +788,6 @@
     .wu-phase-mov { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
     .wu-phase-act { background: var(--green-soft); color: #15803d; }
     .wm-btn-next.start-wod-now { background: linear-gradient(180deg, #16a34a, var(--green)); color: #ffffff; }
-
-    /* PESTAÑAS LIBRE / PLAN */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 14px;
-      background: var(--bg-elev);
-      padding: 5px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      box-shadow: var(--subtle-inset);
-    }
-    .mode-tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
-    }
-    .mode-tab-btn:hover:not(.active) { color: var(--text); background: var(--subtle-bg); }
-    .mode-tab-btn.active {
-      background: linear-gradient(180deg, #e07212, var(--accent));
-      color: #ffffff;
-      box-shadow: 0 4px 12px -4px rgba(201, 93, 6, 0.38);
-    }
 
     /* PANEL PLAN COACH */
     .plan-header-card {
@@ -1508,11 +1455,6 @@
       border-color: rgba(239, 68, 68, 0.32);
       background: rgba(239, 68, 68, 0.1);
     }
-    html[data-theme="dark"] .mode-tab-btn.active {
-      background: linear-gradient(180deg, #ff9d3b, var(--accent));
-      color: #090b0e;
-      box-shadow: 0 4px 14px -4px rgba(255, 140, 26, 0.5);
-    }
     html[data-theme="dark"] .plan-header-card {
       background: linear-gradient(155deg, rgba(255, 140, 26, 0.11), rgba(20, 25, 34, 0.96) 55%) var(--card);
     }
@@ -1675,27 +1617,6 @@
     .welcome-item strong { color: var(--accent); }
 
     /* === CONSTRUCTOR MANUAL DE RUTINAS === */
-    .btn-builder-open {
-      width: 100%;
-      margin-top: 8px;
-      padding: 9px 12px;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-    .btn-builder-open:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent-border);
-    }
     .builder-sel-box {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -2747,7 +2668,7 @@
       <div class="builder-sel-list" id="builder-sel-list"></div>
     </div>
     <div class="builder-filters">
-      <input type="text" id="builder-search" class="builder-search" placeholder="Buscar ejercicio (ej. Pull Ups, Swing, Lunge...)" oninput="renderCatalogoConstructor()">
+      <input type="text" id="builder-search" class="builder-search" placeholder="Buscar ejercicio (ej. Pull Ups, Swing, Lunge...)" oninput="onBuilderSearchInput()">
       <select id="builder-eq-filter" onchange="renderCatalogoConstructor()">
         <option value="ALL">Todo equipamiento</option>
         <option value="1 Kettlebell">1 Kettlebell</option>
@@ -2857,7 +2778,7 @@
 <script>
 const IMG_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Crect width='120' height='100' rx='12' fill='%23e8e3d8'/%3E%3Ccircle cx='60' cy='50' r='14' fill='none' stroke='%23c95d06' stroke-width='3' stroke-dasharray='22 12'/%3E%3C/svg%3E";
 var EJERCICIOS = [{"nombre": "2 Handed Kettlebell Swings", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "20-25 reps en total", "nivel": "INT"}, {"nombre": "Alternating Floor Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Alternating Rows", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Archer Pull Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "4-6 reps por lado", "nivel": "ADV"}, {"nombre": "Around The World", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Assisted Pistol Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "6-8 reps por lado", "nivel": "INT"}, {"nombre": "Banded Split Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-12 reps por lado", "nivel": "INT"}, {"nombre": "Bench Hop Overs", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "INT"}, {"nombre": "Bicycle Crunches", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "20-24 reps en total", "nivel": "BEG"}, {"nombre": "Bird Dog", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "16-20 reps en total", "nivel": "BEG"}, {"nombre": "Boat Pose", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "30-45 seg", "nivel": "BEG"}, {"nombre": "Bodyweight Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Bottoms Up Squat", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "ADV"}, {"nombre": "Box Jumps", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "12-15 reps en total", "nivel": "ADV"}, {"nombre": "Bulgarian Split Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Burpees", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "12-15 reps en total", "nivel": "INT"}, {"nombre": "Chest-to-Bar Pull Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Chin Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "INT"}, {"nombre": "Commando Pull Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Crab Toe Touches", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "16-20 reps en total", "nivel": "INT"}, {"nombre": "Crossover Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Curtsy Step Downs", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Dead Hang", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "30-45 seg", "nivel": "BEG"}, {"nombre": "Deadlifts", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Decline Push Up", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Diamond Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Double Farmer Carry", "cat": "Core / Estabilidad / Carry", "eq": "2 Kettlebells", "reps": "30-45 seg", "nivel": "INT"}, {"nombre": "Double Kb Overhead Press", "cat": "Empuje (Hombro / Pecho)", "eq": "2 Kettlebells", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Double Kb Overhead Split Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "2 Kettlebells", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Double Kb Windmill", "cat": "Core / Estabilidad / Carry", "eq": "2 Kettlebells", "reps": "6-8 reps por lado", "nivel": "ADV"}, {"nombre": "Double Kettlebell Cleans", "cat": "Tracción / Potencia", "eq": "2 Kettlebells", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Double Kettlebell Farmer Carry", "cat": "Core / Estabilidad / Carry", "eq": "2 Kettlebells", "reps": "30-45 seg", "nivel": "INT"}, {"nombre": "Double Kettlebell Row", "cat": "Tracción / Potencia", "eq": "2 Kettlebells", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Double Rotational Kettlebell Press", "cat": "Empuje (Hombro / Pecho)", "eq": "2 Kettlebells", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Flutter Kicks", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "20-30 reps en total", "nivel": "BEG"}, {"nombre": "Front Squat", "cat": "Pierna (Sentadilla / Zancada)", "eq": "2 Kettlebells", "reps": "10-12 reps en total", "nivel": "ADV"}, {"nombre": "Goblet Squat", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Goblet Squat Press Outs", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Gorilla Cleans", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "12-16 reps en total", "nivel": "INT"}, {"nombre": "Half Kneeling Bicep Curls", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "BEG"}, {"nombre": "Half Kneeling Low To High", "cat": "Cardio / Metabólico", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Half Kneeling Offset Kettlebell Get Up", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "6-8 reps por lado", "nivel": "ADV"}, {"nombre": "Half Kneeling Overhead Tricep Extensions", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "BEG"}, {"nombre": "Half Kneeling Press With Bottoms Ups Hold", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Half Kneeling Single Arm Cleans", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Half Kneeling Windmill", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "6-8 reps por lado", "nivel": "INT"}, {"nombre": "Hand Stand Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "5-8 reps en total", "nivel": "ADV"}, {"nombre": "Hand To Hand Swings", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "20-25 reps en total", "nivel": "ADV"}, {"nombre": "Hanging Knee Raises", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "10-15 reps en total", "nivel": "BEG"}, {"nombre": "Hanging Leg Raises", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Hanging Leg Wipers", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "High Knees", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "BEG"}, {"nombre": "High Pull", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "High Step Ups", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Inverted Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Inverted Rows", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "BEG"}, {"nombre": "Inverted Rows On Dip Bar", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Jump Rope", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "INT"}, {"nombre": "Jumping Jacks", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "BEG"}, {"nombre": "Kettlebell Lunge", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Kettlebell Sit Throughs", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "L-Sit", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "20-30 seg", "nivel": "ADV"}, {"nombre": "L-Sit Chin Ups", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Lateral Beast Crawls", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "30-45 seg", "nivel": "INT"}, {"nombre": "Lateral Step Overs", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "BEG"}, {"nombre": "Lateral Step Ups", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Lunge", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-12 reps por lado", "nivel": "BEG"}, {"nombre": "One Arm Kettlebell Bench Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Overhead Reverse Lunge", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Pike Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Pistol Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "6-8 reps por lado", "nivel": "ADV"}, {"nombre": "Plank", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "30-45 seg", "nivel": "BEG"}, {"nombre": "Plank- Kb Rotation Drill", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Prone Back Extension", "cat": "Bisagra / Cadena Posterior", "eq": "Peso Corporal / Cardio", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Pull Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Push Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Cardio", "reps": "10-15 reps en total", "nivel": "BEG"}, {"nombre": "Push Ups On Kettlebells", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Renegade Rows", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "12-16 reps en total", "nivel": "INT"}, {"nombre": "Reverse Lunge (With Goblet Hold)", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Reverse Lunge To Knee Drive", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Ring Ab Rollouts", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Ring Bicep Curls", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "10-12 reps en total", "nivel": "BEG"}, {"nombre": "Ring Dips", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Ring Face Pulls", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "10-15 reps en total", "nivel": "BEG"}, {"nombre": "Ring Glute Bridge", "cat": "Bisagra / Cadena Posterior", "eq": "Peso Corporal / Barra", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Ring Hamstring Curls", "cat": "Bisagra / Cadena Posterior", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Ring Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Ring Rows", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "BEG"}, {"nombre": "Ring Tricep Extensions", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Barra", "reps": "10-12 reps en total", "nivel": "INT"}, {"nombre": "Romanian Deadlifts", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "12-15 reps en total", "nivel": "BEG"}, {"nombre": "Rotational Cleans", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Rotational Lunges", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Russian Twists", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "20-24 reps en total", "nivel": "BEG"}, {"nombre": "See-Saw Press", "cat": "Empuje (Hombro / Pecho)", "eq": "2 Kettlebells", "reps": "12-16 reps en total", "nivel": "INT"}, {"nombre": "Shadow Boxing", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "BEG"}, {"nombre": "Shoulder Taps", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "16-20 reps en total", "nivel": "INT"}, {"nombre": "Side Lunge To Goblet Clean", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Side Plank", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "30-40 seg por lado", "nivel": "BEG"}, {"nombre": "Side Plank With Rotation", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Arm Bottoms Up Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Single Arm Clean (Rectilinear)", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Arm Cleans", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Arm Farmer Carry", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "30-45 seg por lado", "nivel": "BEG"}, {"nombre": "Single Arm Farmer Carry With Bands", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "30-45 seg por lado", "nivel": "ADV"}, {"nombre": "Single Arm Overhead Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Arm Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Single Arm Push Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Arm Row", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Single Arm Swings", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "20-25 reps en total", "nivel": "ADV"}, {"nombre": "Single Leg Deadlifts", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Leg Deadlifts (2 Kettlebells)", "cat": "Bisagra / Cadena Posterior", "eq": "2 Kettlebells", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Single Leg Deadlifts With One Kettlebell", "cat": "Bisagra / Cadena Posterior", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Single Leg Hip Thrusts", "cat": "Bisagra / Cadena Posterior", "eq": "Peso Corporal / Cardio", "reps": "10-12 reps por lado", "nivel": "BEG"}, {"nombre": "Single Leg Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "6-8 reps por lado", "nivel": "ADV"}, {"nombre": "Skaters", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "40 seg trabajo", "nivel": "INT"}, {"nombre": "Snatch To Reverse Lunge", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "6-8 reps por lado", "nivel": "ADV"}, {"nombre": "Spider Man Crawls", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "30-45 seg", "nivel": "INT"}, {"nombre": "Standing Offset Kb Press", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Static Beast Front Raises", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Static Bridge Presses", "cat": "Empuje (Hombro / Pecho)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Static Lunge With Press", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Step Back Clean", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Step Back Snatch", "cat": "Tracción / Potencia", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Step Up To Knee Drive", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Step Ups", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Peso Corporal / Cardio", "reps": "8-10 reps por lado", "nivel": "BEG"}, {"nombre": "Straight Bar Dips", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Tactical Lunge", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "Toes To Bar", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "ADV"}, {"nombre": "Tricep Push Ups", "cat": "Empuje (Hombro / Pecho)", "eq": "Peso Corporal / Barra", "reps": "8-12 reps en total", "nivel": "INT"}, {"nombre": "Trx Pistol Squats", "cat": "Pierna (Sentadilla / Zancada)", "eq": "TRX / Suspensión", "reps": "6-8 reps por lado", "nivel": "INT"}, {"nombre": "Trx Reverse Flys", "cat": "Tracción / Potencia", "eq": "TRX / Suspensión", "reps": "10-12 reps en total", "nivel": "BEG"}, {"nombre": "Tuck Jumps", "cat": "Cardio / Metabólico", "eq": "Peso Corporal / Cardio", "reps": "10-12 reps en total", "nivel": "ADV"}, {"nombre": "Unilateral Kettlebell Reverse Lunges From Deficit", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "ADV"}, {"nombre": "Unilateral Squat", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "8-10 reps por lado", "nivel": "INT"}, {"nombre": "V-Sit Kickouts", "cat": "Core / Estabilidad / Carry", "eq": "Peso Corporal / Cardio", "reps": "10-12 reps en total", "nivel": "ADV"}, {"nombre": "Wall Balls", "cat": "Pierna (Sentadilla / Zancada)", "eq": "Balón Medicinal", "reps": "15-20 reps en total", "nivel": "INT"}, {"nombre": "Wall Sit With Kettlebells", "cat": "Pierna (Sentadilla / Zancada)", "eq": "1 Kettlebell", "reps": "30-45 seg", "nivel": "BEG"}, {"nombre": "Wide Grip Pull Ups", "cat": "Tracción / Potencia", "eq": "Peso Corporal / Barra", "reps": "6-10 reps en total", "nivel": "ADV"}, {"nombre": "Windmill", "cat": "Core / Estabilidad / Carry", "eq": "1 Kettlebell", "reps": "6-8 reps por lado", "nivel": "ADV"}];
-EJERCICIOS.forEach(function(e){ e.img = IMG_PLACEHOLDER; });
+EJERCICIOS.forEach(function(e){ e.img = IMG_PLACEHOLDER; e._q = (e.nombre + ' ' + e.cat + ' ' + e.eq).toLowerCase(); });
 
 let rutinaActual = [];
 
@@ -4233,7 +4154,7 @@ function renderRutina() {
           </div>
           <h3>${i + 1}. ${ej.nombre}</h3>
           <p><strong>Dosificación:</strong> ${getRepsDinamicas(ej, null, true)}${getTextoChalecoEjercicio(ej) ? ` &bull; <strong style="color:var(--vest-fg);">&#129466; ${getTextoChalecoEjercicio(ej)}</strong>` : ""}</p>
-          <button type="button" class="load-btn ${getCargaEjercicio(ej.nombre) ? "has-load" : ""}" onclick="editarCargaEjercicio(${i})">&#9878; ${getCargaEjercicio(ej.nombre) || "Añadir carga"}</button>
+          <button type="button" class="load-btn ${getCargaEjercicio(ej.nombre) ? "has-load" : ""}" onclick="editarCargaEjercicio(${i})">&#9878; ${escHtml(getCargaEjercicio(ej.nombre)) || "Añadir carga"}</button>
         </div>
         <div class="card-actions">
           <button type="button" class="move-btn swap-one" onclick="cambiarUno(${i})" title="Cambiar por otro del mismo patrón">&#8635;</button>
@@ -4400,10 +4321,6 @@ function eliminarFavorita(id) {
   renderFavoritas();
 }
 
-function abrirFavoritas() {
-  cambiarTab("fav");
-}
-
 function renderFavoritas() {
   const list = document.getElementById("fav-list");
   const favs = cargarFavoritas();
@@ -4448,10 +4365,6 @@ function cargarLogs() {
   }
 }
 
-function abrirHistorial() {
-  cambiarTab("hist");
-}
-
 function eliminarLogIdx(idx) {
   const logs = cargarLogs();
   logs.splice(idx, 1);
@@ -4490,18 +4403,18 @@ function renderHistorial() {
         ? `${l.fecha} • ${l.rondas} series/ej. • ${l.ejercicios} series • ${l.tiempo}`
         : `${l.fecha} • ${l.rondas} rondas • ${l.ejercicios} ejs • ${l.tiempo}`;
     const listaTxt = esCarrera
-      ? (tieneLista ? `<div class="saved-item-exs">${l.ejerciciosLista.join(" · ")}</div>` : "")
-      : (tieneLista ? `<div class="saved-item-exs">${l.ejerciciosLista.map((n, i) => `${i + 1}. ${n}`).join(" · ")}</div>` : "");
+      ? (tieneLista ? `<div class="saved-item-exs">${l.ejerciciosLista.map(n => escHtml(n)).join(" · ")}</div>` : "")
+      : (tieneLista ? `<div class="saved-item-exs">${l.ejerciciosLista.map((n, i) => `${i + 1}. ${escHtml(n)}`).join(" · ")}</div>` : "");
     return `
       <div class="saved-item">
         <div class="saved-item-top">
           <div>
-            <div class="saved-item-title">${l.titulo}</div>
-            <div class="saved-item-meta">${metaTxt}</div>
+            <div class="saved-item-title">${escHtml(l.titulo)}</div>
+            <div class="saved-item-meta">${escHtml(metaTxt)}</div>
           </div>
         </div>
         ${listaTxt}
-        ${l.notas ? `<div class="saved-item-note">"${l.notas}"</div>` : ""}
+        ${l.notas ? `<div class="saved-item-note">"${escHtml(l.notas)}"</div>` : ""}
         <div class="saved-item-btns">
           ${(!esCarrera && tieneLista) ? `<button type="button" class="btn-mini load" onclick="repetirLogIdx(${idx}, false)">Cargar rutina</button>` : ""}
           ${(!esCarrera && tieneLista) ? `<button type="button" class="btn-mini go" onclick="repetirLogIdx(${idx}, true)">&#9654; Repetir</button>` : ""}
@@ -4582,8 +4495,10 @@ document.addEventListener("visibilitychange", () => {
     const wu = document.getElementById("warmup-mode");
     if (wm && wm.style.display === "flex" && !wmCompleted) {
       adquirirWakeLock("nosleep-video");
+      tickWorkoutMode();
     } else if (wu && wu.style.display === "flex" && !wuDone) {
       adquirirWakeLock("nosleep-video-wu");
+      tickWarmupLoop();
     }
   }
 });
@@ -4685,7 +4600,7 @@ function renderUltimoLog() {
       : (prev.formato === "SERIES" || prev.formato === "SUPERSERIES")
         ? `${prev.ejercicios} series • ${prev.tiempo}`
         : `${prev.rondas} rondas • ${prev.tiempo}`;
-    box.innerHTML = `<strong>Último registro (${prev.fecha}):</strong> ${prev.titulo} • ${det}${prev.notas ? ` — "${prev.notas}"` : ""}`;
+    box.innerHTML = `<strong>Último registro (${escHtml(prev.fecha)}):</strong> ${escHtml(prev.titulo)} • ${escHtml(det)}${prev.notas ? ` — "${escHtml(prev.notas)}"` : ""}`;
   } catch (e) {
     box.innerText = "";
   }
@@ -4693,6 +4608,7 @@ function renderUltimoLog() {
 
 // --- MODO ENTRENAMIENTO GUIADO (PANTALLA COMPLETA) ---
 let wmInt = null;
+let wmLastTickMs = 0;
 let wmSegs = 0;
 let wmPaused = false;
 let wmIdx = 0;
@@ -4780,57 +4696,78 @@ function iniciarModoEntreno(omitirPregunta = false) {
   updateWMTimer();
 
   clearInterval(wmInt);
-  wmInt = setInterval(() => {
-    if (wmPaused || wmCompleted) return;
-    if (wmInPrep) {
-      wmPrepRem--;
-      if (wmPrepRem <= 3 && wmPrepRem > 0) beep(660, 0.12, 45);
-      if (wmPrepRem <= 0) {
-        wmInPrep = false;
-        beep(1040, 0.3, 140);
-        renderWMCard();
-        updateWMTimer();
-      } else {
-        document.getElementById("wm-prep-big").innerText = wmPrepRem;
-        document.getElementById("wm-time-val").innerText = formatTime(wmPrepRem);
-      }
-      return;
-    }
-
-    if ((wmFormato === "FORTIME" || wmFormato === "SERIES") && wmInRest) {
-      if (wmFormato === "SERIES") wmSegs++;
-      wmRestRem--;
-      if (wmRestRem <= 3 && wmRestRem > 0) beep(660, 0.1, 40);
-      if (wmRestRem <= 0) {
-        wmInRest = false;
-        if (wmFormato === "SERIES") {
-          const nxtS = getSiguientePasoSeries(wmIdx, wmRonda, wmConfig.sets, rutinaActual.length, Boolean(wmConfig.superset));
-          if (nxtS.done) {
-            finalizarWOD(`¡${wmConfig.sets} Series Completadas!`);
-            return;
-          }
-          wmIdx = nxtS.idx;
-          wmRonda = nxtS.ronda;
-        } else {
-          wmRonda++;
-          wmIdx = 0;
-        }
-        beep(980, 0.25, 120);
-        renderWMCard();
-        updateWMTimer();
-      } else {
-        document.getElementById("wm-rest-big").innerText = formatTime(wmRestRem);
-        document.getElementById("wm-time-val").innerText = formatTime(wmRestRem);
-      }
-    } else {
-      wmSegs++;
-      updateWMTimer();
-    }
-  }, 1000);
+  wmLastTickMs = Date.now();
+  wmInt = setInterval(tickWorkoutMode, 250);
 }
 
-function cerrarModoEntreno() {
+function stepWorkoutSecond(silent = false) {
+  if (wmPaused || wmCompleted) return;
+  if (wmInPrep) {
+    wmPrepRem--;
+    if (!silent && wmPrepRem <= 3 && wmPrepRem > 0) beep(660, 0.12, 45);
+    if (wmPrepRem <= 0) {
+      wmInPrep = false;
+      if (!silent) beep(1040, 0.3, 140);
+      renderWMCard();
+      updateWMTimer();
+    } else {
+      document.getElementById("wm-prep-big").innerText = wmPrepRem;
+      document.getElementById("wm-time-val").innerText = formatTime(wmPrepRem);
+    }
+    return;
+  }
+
+  if ((wmFormato === "FORTIME" || wmFormato === "SERIES") && wmInRest) {
+    if (wmFormato === "SERIES") wmSegs++;
+    wmRestRem--;
+    if (!silent && wmRestRem <= 3 && wmRestRem > 0) beep(660, 0.1, 40);
+    if (wmRestRem <= 0) {
+      wmInRest = false;
+      if (wmFormato === "SERIES") {
+        const nxtS = getSiguientePasoSeries(wmIdx, wmRonda, wmConfig.sets, rutinaActual.length, Boolean(wmConfig.superset));
+        if (nxtS.done) {
+          finalizarWOD(`¡${wmConfig.sets} Series Completadas!`);
+          return;
+        }
+        wmIdx = nxtS.idx;
+        wmRonda = nxtS.ronda;
+      } else {
+        wmRonda++;
+        wmIdx = 0;
+      }
+      if (!silent) beep(980, 0.25, 120);
+      renderWMCard();
+      updateWMTimer();
+    } else {
+      document.getElementById("wm-rest-big").innerText = formatTime(wmRestRem);
+      document.getElementById("wm-time-val").innerText = formatTime(wmRestRem);
+    }
+  } else {
+    wmSegs++;
+    updateWMTimer();
+  }
+}
+
+function tickWorkoutMode() {
+  if (wmPaused || wmCompleted) {
+    wmLastTickMs = Date.now();
+    return;
+  }
+  const now = Date.now();
+  const elapsed = Math.floor((now - wmLastTickMs) / 1000);
+  if (elapsed <= 0) return;
+  wmLastTickMs += elapsed * 1000;
+  for (let i = 0; i < elapsed && !wmPaused && !wmCompleted; i++) {
+    stepWorkoutSecond(i < elapsed - 1);
+  }
+}
+
+function cerrarModoEntreno(forzar = false) {
+  if (!forzar && !wmCompleted && (wmSegs > 0 || wmEjCompletados > 0 || wmInRest)) {
+    if (!confirm("¿Salir del entrenamiento en curso? Se perderá el tiempo actual.")) return;
+  }
   clearInterval(wmInt);
+  wmInt = null;
   liberarWakeLock();
   document.getElementById("workout-mode").style.display = "none";
   document.body.style.overflow = "";
@@ -4849,6 +4786,7 @@ function cerrarModoEntreno() {
 function toggleWMPause() {
   if (wmCompleted) return;
   wmPaused = !wmPaused;
+  wmLastTickMs = Date.now();
   document.getElementById("wm-pause-btn").innerText = wmPaused ? "Reanudar" : "Pausar";
   beep(660, 0.12, 40);
 }
@@ -4898,6 +4836,7 @@ function onWMStageTap() {
     return;
   }
   if (rutinaActual.length === 0) return;
+  wmLastTickMs = Date.now();
   if (!wakeLockSentinel) iniciarNoSleepVideo();
 
   if (wmInPrep) {
@@ -5643,6 +5582,7 @@ let wuBloquesActuales = WARMUP_PRESETS.FULL.bloques;
 let wuTipoActual = "FULL";
 let wuModoExterno = null; // null | "CARRERA" | "BICI" 
 let wuInt = null;
+let wuLastTickMs = 0;
 let wuIdx = 0;
 let wuRem = 20;
 let wuPrepRem = 0;
@@ -5742,7 +5682,8 @@ function iniciarCalentamiento(tipoForzado = null, modoExterno = null) {
   renderWUStage();
   beep(740, 0.14, 50);
 
-  wuInt = setInterval(tickCalentamiento, 1000);
+  wuLastTickMs = Date.now();
+  wuInt = setInterval(tickWarmupLoop, 250);
 }
 
 function cerrarCalentamiento() {
@@ -5760,12 +5701,14 @@ function toggleWUPause() {
     return;
   }
   wuPaused = !wuPaused;
+  wuLastTickMs = Date.now();
   document.getElementById("wu-pause-btn").innerText = wuPaused ? "Reanudar" : "Pausar";
   beep(wuPaused ? 440 : 660, 0.1, 30);
 }
 
 function onWUStageTap() {
   if (wuDone) return;
+  wuLastTickMs = Date.now();
   if (wuPrepRem > 0) {
     wuPrepRem = 0;
     beep(1040, 0.25, 120);
@@ -5901,17 +5844,17 @@ function renderWUStage() {
     : (wuModoExterno === "BICI" ? "Último bloque • ¡A pedalear!" : wuModoExterno === "CARRERA" ? "Último bloque • ¡A correr!" : `Último bloque • Después: ${getWodTitle()}`);
 }
 
-function tickCalentamiento() {
+function tickCalentamiento(silent = false) {
   if (wuPaused || wuDone) return;
   if (wuPrepRem > 0) {
     wuPrepRem--;
-    if (wuPrepRem > 0 && wuPrepRem <= 3) beep(660, 0.12, 40);
-    if (wuPrepRem === 0) beep(1040, 0.28, 120);
+    if (!silent && wuPrepRem > 0 && wuPrepRem <= 3) beep(660, 0.12, 40);
+    if (!silent && wuPrepRem === 0) beep(1040, 0.28, 120);
     renderWUStage();
     return;
   }
   wuRem--;
-  if (wuRem > 0 && wuRem <= 3) {
+  if (!silent && wuRem > 0 && wuRem <= 3) {
     beep(660, 0.1, 40);
   }
   if (wuRem <= 0) {
@@ -5919,6 +5862,20 @@ function tickCalentamiento() {
     return;
   }
   renderWUStage();
+}
+
+function tickWarmupLoop() {
+  if (wuPaused || wuDone) {
+    wuLastTickMs = Date.now();
+    return;
+  }
+  const now = Date.now();
+  const elapsed = Math.floor((now - wuLastTickMs) / 1000);
+  if (elapsed <= 0) return;
+  wuLastTickMs += elapsed * 1000;
+  for (let i = 0; i < elapsed && !wuPaused && !wuDone; i++) {
+    tickCalentamiento(i < elapsed - 1);
+  }
 }
 
 
@@ -7313,7 +7270,6 @@ function guardarRegistroCardioModal() {
       fecha: new Date().toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })
     });
     localStorage.setItem(LOGS_KEY, JSON.stringify(logs.slice(0, 120)));
-    actualizarContadoresHeader();
   } catch (e) {}
 
   cardioModalSesionId = null;
@@ -9171,10 +9127,6 @@ function setStatsRango(rango) {
   renderEstadisticas();
 }
 
-function abrirEstadisticas() {
-  cambiarTab("stats");
-}
-
 function renderEstadisticas() {
   const body = document.getElementById("stats-body");
   if (!body) return;
@@ -9418,6 +9370,7 @@ function renderEstadisticas() {
 }
 
 // --- COPIA DE SEGURIDAD (EXPORTAR / IMPORTAR .JSON) ---
+const THEME_KEY = "gymphone_theme_v1";
 const BACKUP_KEYS = {
   favoritas: FAVS_KEY,
   historial: LOGS_KEY,
@@ -9427,8 +9380,11 @@ const BACKUP_KEYS = {
   sinImpacto: SIN_IMPACTO_KEY,
   progresiones: PROGRESIONES_KEY,
   benchmarks: BENCH_HIST_KEY,
-  plan: PLAN_KEY
+  plan: PLAN_KEY,
+  tema: THEME_KEY,
+  estiloLibre: ESTILO_LIBRE_KEY
 };
+const BACKUP_RAW_STRING_KEYS = new Set(["tema", "estiloLibre"]);
 
 function renderBackupStats() {
   const box = document.getElementById("backup-stats");
@@ -9460,14 +9416,16 @@ function exportarBackupJSON() {
   Object.entries(BACKUP_KEYS).forEach(([campo, storageKey]) => {
     try {
       const raw = localStorage.getItem(storageKey);
-      data[campo] = raw ? JSON.parse(raw) : null;
+      if (raw === null) data[campo] = null;
+      else if (BACKUP_RAW_STRING_KEYS.has(campo)) data[campo] = raw;
+      else data[campo] = JSON.parse(raw);
     } catch (e) {
       data[campo] = null;
     }
   });
   const payload = {
     app: "GymPhone",
-    version: "9.103",
+    version: "9.104",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -9509,11 +9467,14 @@ function importarBackupJSON(ev) {
         if (campo in parsed.data) {
           const val = parsed.data[campo];
           if (val === null || val === undefined) localStorage.removeItem(storageKey);
+          else if (BACKUP_RAW_STRING_KEYS.has(campo)) localStorage.setItem(storageKey, String(val));
           else localStorage.setItem(storageKey, JSON.stringify(val));
         }
       });
       sesionPlanEnCurso = null;
       modoExpressActivo = false;
+      aplicarTema(cargarTema());
+      cargarEstiloLibre();
       cargarCargas();
       cargarChaleco();
       cargarSinImpacto();
@@ -9589,7 +9550,6 @@ function initCompactSelects() {
 
 
 // --- TEMA CLARO (PRINCIPAL) / OSCURO PIZARRA ---
-const THEME_KEY = "gymphone_theme_v1";
 const THEME_ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const THEME_ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
 
@@ -9749,6 +9709,12 @@ function renderSeleccionConstructor() {
   `).join("");
 }
 
+let builderSearchTimer = null;
+function onBuilderSearchInput() {
+  clearTimeout(builderSearchTimer);
+  builderSearchTimer = setTimeout(renderCatalogoConstructor, 120);
+}
+
 function renderCatalogoConstructor() {
   const cont = document.getElementById("builder-catalog");
   if (!cont) return;
@@ -9762,7 +9728,7 @@ function renderCatalogoConstructor() {
     const e = EJERCICIOS[i];
     if (eq !== "ALL" && e.eq !== eq) continue;
     if (cat !== "ALL" && e.cat !== cat) continue;
-    if (q && !e.nombre.toLowerCase().includes(q) && !e.cat.toLowerCase().includes(q) && !e.eq.toLowerCase().includes(q)) continue;
+    if (q && !(e._q || (e.nombre + " " + e.cat + " " + e.eq).toLowerCase()).includes(q)) continue;
     filtrados.push({ e, idx: i });
   }
 
@@ -9826,7 +9792,6 @@ function aplicarRutinaConstructor(guardarEnFavs = false) {
     });
     try {
       localStorage.setItem(FAVS_KEY, JSON.stringify(favs.slice(0, 20)));
-      actualizarContadoresHeader();
     } catch (e) {}
   }
 
