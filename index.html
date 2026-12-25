@@ -192,6 +192,7 @@
 
     select, input[type="number"], button {
       width: 100%;
+      touch-action: manipulation;
       padding: 10px 12px;
       font-size: 0.94rem;
       font-family: inherit;
@@ -485,6 +486,7 @@
       text-align: center;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       position: relative;
       isolation: isolate;
       overflow-y: auto;
@@ -569,6 +571,27 @@
     }
 
     .wm-rest-big { font-size: clamp(3.0rem, 7.8dvh, 4.1rem); font-weight: 800; color: #b91c1c; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; margin: 0; line-height: 1.05; flex-shrink: 0; }
+    .wm-rest-adj {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0;
+      flex-shrink: 0;
+    }
+    .wm-rest-adj button {
+      width: auto;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      border-radius: 99px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .wm-rest-adj button:hover { background: var(--surface-hover); border-color: var(--accent-border); }
     .wm-tap-hint { display: none; }
     .wm-next-preview { font-size: clamp(1.02rem, 1.85dvh, 1.24rem); color: #3c4657; letter-spacing: 0.015em; line-height: 1.32; margin: 0; padding-top: clamp(7px, 1.0dvh, 11px); border-top: 1px dashed var(--border); width: 100%; flex-shrink: 0; }
 
@@ -2471,6 +2494,7 @@
   <div class="wm-top">
     <span class="wm-format" id="wm-format-title">EMOM 16'</span>
     <div class="wm-top-right">
+      <button type="button" class="wm-mute" id="wm-undo-btn" onclick="deshacerPasoWM()" title="Volver al paso anterior" aria-label="Paso anterior" style="display:none;">&#8630;</button>
       <button type="button" class="wm-mute" id="wm-mute-btn" onclick="toggleMute()" title="Silenciar / Activar sonido">&#128266;</button>
       <button class="wm-close" onclick="cerrarModoEntreno()">&#10005; Salir</button>
     </div>
@@ -2496,6 +2520,10 @@
     <img class="wm-img" id="wm-img" src="" alt="">
     <div class="wm-prep-big" id="wm-prep-big" style="display:none;">10</div>
     <div class="wm-rest-big" id="wm-rest-big" style="display:none;">00:45</div>
+    <div class="wm-rest-adj" id="wm-rest-adj" onclick="event.stopPropagation()">
+      <button type="button" onclick="ajustarDescansoWM(-15)">-15 s</button>
+      <button type="button" onclick="ajustarDescansoWM(15)">+15 s</button>
+    </div>
     <div class="wm-vest-pill" id="wm-vest-pill" style="display:none;"></div>
     <h2 class="wm-ex-name" id="wm-ex-name">Nombre Ejercicio</h2>
     <div class="wm-ex-reps" id="wm-ex-reps">15-20 reps</div>
@@ -3973,6 +4001,7 @@ function verZoom(idx) {
   document.getElementById("modal-img").src = ej.img;
   document.getElementById("modal-txt").innerText = ej.nombre;
   document.getElementById("modal").style.display = "flex";
+  asegurarHistoryOverlay();
 }
 
 
@@ -4328,7 +4357,11 @@ function renombrarFavorita(id) {
 }
 
 function eliminarFavorita(id) {
-  const favs = cargarFavoritas().filter(f => f.id !== id);
+  const favsAll = cargarFavoritas();
+  const target = favsAll.find(f => f.id === id);
+  if (!target) return;
+  if (!confirm(`¿Eliminar "${target.titulo}" de Favoritas?`)) return;
+  const favs = favsAll.filter(f => f.id !== id);
   try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); } catch (e) {}
   renderFavoritas();
 }
@@ -4379,6 +4412,9 @@ function cargarLogs() {
 
 function eliminarLogIdx(idx) {
   const logs = cargarLogs();
+  const target = logs[idx];
+  if (!target) return;
+  if (!confirm(`¿Borrar "${target.titulo}" del historial?`)) return;
   logs.splice(idx, 1);
   try { localStorage.setItem(LOGS_KEY, JSON.stringify(logs)); } catch (e) {}
   renderHistorial();
@@ -4441,6 +4477,55 @@ function cerrarModal(id) {
   const el = document.getElementById(id);
   if (el) el.style.display = "none";
 }
+
+function esOverlayVisible(id) {
+  const el = document.getElementById(id);
+  return Boolean(el && el.style.display && el.style.display !== "none");
+}
+
+function hayOverlayAbierto() {
+  return [
+    "modal", "wu-ask-modal", "week-backup-modal", "welcome-modal",
+    "cardio-log-modal", "builder-modal", "backup-modal",
+    "warmup-mode", "workout-mode"
+  ].some(esOverlayVisible);
+}
+
+function asegurarHistoryOverlay() {
+  try {
+    if (!history.state || !history.state.gymOverlay) {
+      history.pushState({ gymOverlay: true }, "");
+    }
+  } catch (e) {}
+}
+
+function cerrarOverlaySuperior() {
+  if (esOverlayVisible("modal")) { cerrarModal("modal"); return true; }
+  if (esOverlayVisible("wu-ask-modal")) { cancelarPreguntaCalentamiento(); return true; }
+  if (esOverlayVisible("week-backup-modal")) { cerrarRecordatorioBackupSemana(false); return true; }
+  if (esOverlayVisible("welcome-modal")) { cerrarBienvenida(); return true; }
+  if (esOverlayVisible("cardio-log-modal")) { cerrarModal("cardio-log-modal"); return true; }
+  if (esOverlayVisible("builder-modal")) { cerrarModal("builder-modal"); return true; }
+  if (esOverlayVisible("backup-modal")) { cerrarModal("backup-modal"); return true; }
+  if (esOverlayVisible("warmup-mode")) { cerrarCalentamiento(); return true; }
+  if (esOverlayVisible("workout-mode")) { cerrarModoEntreno(); return true; }
+  return false;
+}
+
+window.addEventListener("popstate", () => {
+  if (hayOverlayAbierto()) {
+    cerrarOverlaySuperior();
+    if (hayOverlayAbierto()) {
+      asegurarHistoryOverlay();
+    }
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && hayOverlayAbierto()) {
+    cerrarOverlaySuperior();
+  }
+});
 
 // --- WAKE LOCK + VIDEO SILENCIOSO ANTIBLOQUEO (LOCAL / OFFLINE) ---
 const NOSLEEP_WEBM = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAATfEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEbTbuMU6uEHFO7a1OsggSl7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNTkuMjcuMTAwV0GNTGF2ZjU5LjI3LjEwMESJiEDNTAAAAAAAFlSua76uAQAAAAAAADXXgQFzxYgSXEXfZR7IeZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhB3NZQDghrCBQLqBQBJUw2fZc3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY1OS4yNy4xMDBzc7NjwItjxYgSXEXfZR7IeWfIokWjiERVUkFUSU9ORIeUMDA6MDA6MTUuMDAwMDAwMDAwAAAfQ7Z1QSDngQCjq4EAAIAQAwCdASpAAEAAAEcIhYWIhYSIAaIQADOCC5CYAqyIPUAA/v+VHACjloEB9ADRAQABEA0QAMAAwsF/oABEdACjloED6ADRAQABEA0QAMAAwsF/oABEdACjloEF3ADRAQABEA0QAMAAwsF/oABEdACjloEH0ADRAQABEA0QAMAAwsF/oABEdACjloEJxADRAQABEA0QAMAAwsF/oABEdACjloELuADRAQABEA0QAMAAwsF/oABEdACjloENrADRAQABEA0QowADCwX+gAER0ACjloEPoADRAQABEA0QAMAAwsF/oABEdACjloERlADRAQABEA0QAMAAwsF/oABEdACjloETiADRAQABEA0QAMAAwsF/oABEdAAfQ7Z1QSHnghV8o5aBAAAA0QEAARANEADAAMLBf6AARHQAo6uBAfSAEAMAnQEqQABAAABHCIWFiIWEiAGiEAAzgguQmAKsiD1AAP7/lRwAo5aBA+gA0QEAARANEADAAMLBf6AARHQAo5aBBdwA0QEAARANEADAAMLBf6AARHQAo5aBB9AA0QEAARANEADAAMLBf6AARHQAo5aBCcQA0QEAARANEADAAMLBf6AARHQAo5aBC7gA0QEAARANEADAAMLBf6AARHQAo5aBDawA0QEAARANEADAAMLBf6AARHQAo5aBD6AA0QEAARANEKMAAwsF/oABEdAAo5aBEZQA0QEAARANEADAAMLBf6AARHQAo5aBE4gA0QEAARANEADAAMLBf6AARHQAH0O2dUDZ54Iq+KOWgQAAANEBAAEQDRAAwADCwX+gAER0AKOWgQH0ANEBAAEQDRAAwADCwX+gAER0AKOrgQPogBADAJ0BKkAAQAAARwiFhYiFhIgBohAAM4ILkJgCrIg9QAD+/5UcAKOWgQXcANEBAAEQDRAAwADCwX+gAER0AKOWgQfQANEBAAEQDRAAwADCwX+gAER0AKOWgQnEANEBAAEQDRAAwADCwX+gAER0AKOWgQu4ANEBAAEQDRAAwADCwX+gAER0AKOWgQ2sANEBAAEQDRAAwADCwX+gAER0ABxTu2u1u4+zgQC3iveBAfGCAXnwgQO7kLOCF3C3iveBAfGCAp/wgRy7kLOCLuC3iveBAfGCA8bwgTQ=";
@@ -4626,6 +4711,8 @@ function renderUltimoLog() {
 // --- MODO ENTRENAMIENTO GUIADO (PANTALLA COMPLETA) ---
 let wmInt = null;
 let wmLastTickMs = 0;
+let wmLastTapMs = 0;
+let wmUndoStack = [];
 let wmSegs = 0;
 let wmPaused = false;
 let wmIdx = 0;
@@ -4784,6 +4871,8 @@ function reanudarEntrenoGuardado() {
   wmInPrep = Boolean(snap.wmInPrep);
   wmPrepRem = Math.max(0, parseInt(snap.wmPrepRem || 0, 10));
   wmCompleted = false;
+  wmUndoStack = [];
+  wmLastTapMs = 0;
   ultimoRegistroWOD = null;
   wodYaGuardadoEnLog = false;
 
@@ -4796,6 +4885,7 @@ function reanudarEntrenoGuardado() {
   document.getElementById("wm-next-btn").style.display = "block";
   document.getElementById("workout-mode").style.display = "flex";
   document.body.style.overflow = "hidden";
+  asegurarHistoryOverlay();
 
   beep(820, 0.14, 50);
   renderWMCard();
@@ -4820,6 +4910,7 @@ function abrirPreguntaCalentamiento() {
     sub.innerText = `${preset.titulo} (${preset.bloques.length} bloques · ~5 min) antes de iniciar ${getWodTitle()}.`;
   }
   document.getElementById("wu-ask-modal").style.display = "flex";
+  asegurarHistoryOverlay();
 }
 
 function cancelarPreguntaCalentamiento() {
@@ -4862,6 +4953,8 @@ function iniciarModoEntreno(omitirPregunta = false) {
   wmInPrep = true;
   wmPrepRem = 10;
   wmCompleted = false;
+  wmUndoStack = [];
+  wmLastTapMs = 0;
   ultimoRegistroWOD = null;
   wodYaGuardadoEnLog = false;
 
@@ -4874,6 +4967,7 @@ function iniciarModoEntreno(omitirPregunta = false) {
   document.getElementById("wm-next-btn").style.display = "block";
   document.getElementById("workout-mode").style.display = "flex";
   document.body.style.overflow = "hidden";
+  asegurarHistoryOverlay();
   
   beep(740, 0.14, 50);
   renderWMCard();
@@ -5006,6 +5100,8 @@ function finalizarWOD(titulo) {
   document.getElementById("wm-img").style.display = "none";
   document.getElementById("wm-prep-big").style.display = "none";
   document.getElementById("wm-rest-big").style.display = "none";
+  const restAdjDone = document.getElementById("wm-rest-adj"); if (restAdjDone) restAdjDone.style.display = "none";
+  const undoDone = document.getElementById("wm-undo-btn"); if (undoDone) undoDone.style.display = "none";
   document.getElementById("wm-ex-name").innerText = titulo;
   document.getElementById("wm-next-preview").innerHTML = "";
   marcarSesionPlanCompletadaAuto();
@@ -5021,13 +5117,56 @@ function finalizarWOD(titulo) {
   document.getElementById("wm-next-btn").innerText = "Cerrar y Volver";
 }
 
+function pushWMUndoSnapshot() {
+  if (wmFormato !== "FORTIME" && wmFormato !== "AMRAP" && wmFormato !== "SERIES") return;
+  wmUndoStack.push({
+    wmIdx,
+    wmRonda,
+    wmEjCompletados,
+    wmInRest,
+    wmRestRem
+  });
+  if (wmUndoStack.length > 20) wmUndoStack.shift();
+}
+
+function deshacerPasoWM() {
+  if (wmCompleted || wmInPrep || wmUndoStack.length === 0) return;
+  const prev = wmUndoStack.pop();
+  if (!prev) return;
+  wmIdx = prev.wmIdx;
+  wmRonda = prev.wmRonda;
+  wmEjCompletados = prev.wmEjCompletados;
+  wmInRest = prev.wmInRest;
+  wmRestRem = prev.wmRestRem;
+  wmLastTickMs = Date.now();
+  beep(540, 0.1, 35);
+  renderWMCard();
+  updateWMTimer();
+  guardarEstadoEntrenoActivo();
+}
+
+function ajustarDescansoWM(delta) {
+  if (wmCompleted || !wmInRest || (wmFormato !== "FORTIME" && wmFormato !== "SERIES")) return;
+  wmRestRem = Math.max(5, Math.min(600, wmRestRem + delta));
+  wmLastTickMs = Date.now();
+  const restBig = document.getElementById("wm-rest-big");
+  if (restBig) restBig.innerText = formatTime(wmRestRem);
+  const timeVal = document.getElementById("wm-time-val");
+  if (timeVal) timeVal.innerText = formatTime(wmRestRem);
+  guardarEstadoEntrenoActivo();
+  beep(delta > 0 ? 740 : 580, 0.08, 25);
+}
+
 function onWMStageTap() {
   if (wmCompleted) {
     cerrarModoEntreno();
     return;
   }
   if (rutinaActual.length === 0) return;
-  wmLastTickMs = Date.now();
+  const nowTap = Date.now();
+  if (nowTap - wmLastTapMs < 350) return;
+  wmLastTapMs = nowTap;
+  wmLastTickMs = nowTap;
   if (!wakeLockSentinel) iniciarNoSleepVideo();
 
   if (wmInPrep) {
@@ -5039,6 +5178,7 @@ function onWMStageTap() {
   }
 
   if (wmFormato === "FORTIME" && wmInRest) {
+    pushWMUndoSnapshot();
     wmInRest = false;
     wmRonda++;
     wmIdx = 0;
@@ -5050,6 +5190,7 @@ function onWMStageTap() {
 
   // SERIES (Fuerza / Hipertrofia): completa todas las series de un ejercicio con descanso entre series antes de pasar al siguiente
   if (wmFormato === "SERIES") {
+    pushWMUndoSnapshot();
     const nxtS = getSiguientePasoSeries(wmIdx, wmRonda, wmConfig.sets, rutinaActual.length, Boolean(wmConfig.superset));
     if (wmInRest) {
       wmInRest = false;
@@ -5168,6 +5309,7 @@ function onWMStageTap() {
   }
 
   // AMRAP y FORTIME (trabajo)
+  pushWMUndoSnapshot();
   beep(880, 0.14, 50);
   wmEjCompletados++;
   wmIdx++;
@@ -5202,7 +5344,17 @@ function renderWMCard() {
   const imgEl = document.getElementById("wm-img");
   const prepBig = document.getElementById("wm-prep-big");
   const restBig = document.getElementById("wm-rest-big");
+  const restAdj = document.getElementById("wm-rest-adj");
+  const undoBtn = document.getElementById("wm-undo-btn");
   const nextBtn = document.getElementById("wm-next-btn");
+  if (restAdj) {
+    const showRestAdj = !wmInPrep && !wmCompleted && wmInRest && (wmFormato === "FORTIME" || wmFormato === "SERIES");
+    restAdj.style.display = showRestAdj ? "flex" : "none";
+  }
+  if (undoBtn) {
+    const showUndo = !wmInPrep && !wmCompleted && wmUndoStack.length > 0 && (wmFormato === "FORTIME" || wmFormato === "AMRAP" || wmFormato === "SERIES");
+    undoBtn.style.display = showUndo ? "inline-flex" : "none";
+  }
 
   const roundsLbl = document.getElementById("wm-rounds-lbl");
   const totalLbl = document.getElementById("wm-total-lbl");
@@ -5775,6 +5927,7 @@ let wuTipoActual = "FULL";
 let wuModoExterno = null; // null | "CARRERA" | "BICI" 
 let wuInt = null;
 let wuLastTickMs = 0;
+let wuLastTapMs = 0;
 let wuIdx = 0;
 let wuRem = 20;
 let wuPrepRem = 0;
@@ -5869,8 +6022,10 @@ function iniciarCalentamiento(tipoForzado = null, modoExterno = null) {
   nextBtn.classList.remove("start-wod-now");
   nextBtn.innerHTML = "Saltar bloque &#10140;";
 
+  wuLastTapMs = 0;
   document.getElementById("warmup-mode").style.display = "flex";
   document.body.style.overflow = "hidden";
+  asegurarHistoryOverlay();
   renderWUStage();
   beep(740, 0.14, 50);
 
@@ -5900,7 +6055,10 @@ function toggleWUPause() {
 
 function onWUStageTap() {
   if (wuDone) return;
-  wuLastTickMs = Date.now();
+  const nowTap = Date.now();
+  if (nowTap - wuLastTapMs < 350) return;
+  wuLastTapMs = nowTap;
+  wuLastTickMs = nowTap;
   if (wuPrepRem > 0) {
     wuPrepRem = 0;
     beep(1040, 0.25, 120);
@@ -7391,7 +7549,7 @@ function completarSesionCarrera(sesionId) {
   if (paceEl) { paceEl.style.display = "none"; paceEl.innerText = ""; }
 
   const modal = document.getElementById("cardio-log-modal");
-  if (modal) modal.style.display = "flex";
+  if (modal) { modal.style.display = "flex"; asegurarHistoryOverlay(); }
 }
 
 function guardarRegistroCardioModal() {
@@ -9601,6 +9759,7 @@ function abrirBackup() {
   if (msg) msg.innerText = "";
   renderBackupStats();
   document.getElementById("backup-modal").style.display = "flex";
+  asegurarHistoryOverlay();
 }
 
 function exportarBackupJSON() {
@@ -9617,7 +9776,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.105",
+    version: "9.106",
     exportadoEn: new Date().toISOString(),
     data
   };
@@ -9827,7 +9986,7 @@ function abrirConstructorRutina() {
   renderSeleccionConstructor();
   renderCatalogoConstructor();
   const m = document.getElementById("builder-modal");
-  if (m) m.style.display = "flex";
+  if (m) { m.style.display = "flex"; asegurarHistoryOverlay(); }
 }
 
 function toggleEjercicioConstructor(idxEj) {
