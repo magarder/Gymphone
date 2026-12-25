@@ -868,6 +868,18 @@
       border-color: rgba(185, 28, 28, 0.28);
       color: #7f1d1d;
     }
+    .plan-badge.barra { background: rgba(126, 34, 206, 0.11); color: #6b21a8; border-color: rgba(126, 34, 206, 0.32); }
+    .plan-obj-hint.barra {
+      background: rgba(126, 34, 206, 0.08);
+      border-color: rgba(126, 34, 206, 0.28);
+      color: #581c87;
+    }
+    .plan-badge.kb { background: rgba(15, 118, 110, 0.11); color: #0f766e; border-color: rgba(15, 118, 110, 0.32); }
+    .plan-obj-hint.kb {
+      background: rgba(15, 118, 110, 0.08);
+      border-color: rgba(15, 118, 110, 0.28);
+      color: #134e4a;
+    }
 
     .plan-next-card {
       background: linear-gradient(155deg, rgba(21, 128, 61, 0.08), var(--card) 55%) var(--card);
@@ -1510,6 +1522,18 @@
       background: rgba(239, 68, 68, 0.1);
       border-color: rgba(239, 68, 68, 0.36);
       color: #fecaca;
+    }
+    html[data-theme="dark"] .plan-badge.barra { background: rgba(168, 85, 247, 0.16); color: #e9d5ff; border-color: rgba(168, 85, 247, 0.42); }
+    html[data-theme="dark"] .plan-obj-hint.barra {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.36);
+      color: #e9d5ff;
+    }
+    html[data-theme="dark"] .plan-badge.kb { background: rgba(20, 184, 166, 0.16); color: #5eead4; border-color: rgba(20, 184, 166, 0.42); }
+    html[data-theme="dark"] .plan-obj-hint.kb {
+      background: rgba(20, 184, 166, 0.1);
+      border-color: rgba(20, 184, 166, 0.36);
+      color: #99f6e4;
     }
     html[data-theme="dark"] .plan-next-card {
       background: linear-gradient(155deg, rgba(34, 197, 94, 0.08), rgba(20, 25, 34, 0.96) 50%) var(--card);
@@ -2379,9 +2403,11 @@
       <label>Objetivo / Programa</label>
       <select id="plan-objetivo" onchange="onPlanObjetivoChange()">
         <option value="GENERAL" selected>General / Híbrido (Series Fuerza + Metabólico · 3, 4 o 5 días)</option>
-        <option value="FUERZA_HIPERTROFIA">&#128170; Journey Fuerza e Hipertrofia (100% Series · 3, 4 o 5 días)</option>
+        <option value="FUERZA_HIPERTROFIA">&#128170; Journey Fuerza e Hipertrofia (Series + Superseries A/B · 3, 4 o 5 días)</option>
         <option value="BASICOS">&#129521; Journey Básicos (Series + Circuitos · 3, 4 o 5 días)</option>
         <option value="CALISTENIA_CHALECO">&#129466; Journey Calistenia Lastrada (Básicos + Chaleco 6-20 kg)</option>
+        <option value="BARRA_ANILLAS">&#129336; Journey Barra &amp; Anillas (Gimnástica · 3, 4 o 5 días)</option>
+        <option value="KETTLEBELL_PRO">&#128276; Journey Kettlebell Hardstyle &amp; Potencia (1-2 KB · 3, 4 o 5 días)</option>
         <option value="HYROX">&#128293; Journey HYROX (5 días: 3 Estaciones + 2 Carrera/Bici)</option>
       </select>
     </div>
@@ -2426,9 +2452,9 @@
       <em>Benchmark Mini-HYROX (7 rondas) el Día 4 de Sem. 6 (8 sem) o Sem. 10 (12 sem) con descarga previa. Última semana = &#127937; Taper y Día de Carrera (D4 descanso, D5 carrera). Ambos días de carrera incluyen cambio a &#128692; Bici Estática.</em>
     </div>
     <div id="plan-objetivo-hint-fuerza" class="plan-obj-hint fuerza">
-      <strong>&#128170; Journey Fuerza e Hipertrofia (8 o 12 semanas · Formato Series tradicional):</strong><br>
-      Todas las sesiones de fuerza trabajan por <strong>series completas con descanso real (90-120 s)</strong> antes de cambiar de ejercicio, priorizando compuestos ancla por bloque y cadenas de progresión automática.<br>
-      <em>3 días = Full Body Fuerza/Hipertrofia &bull; 4 días = Torso / Pierna 2x/sem &bull; 5 días = Torso / Pierna + &#127939; Carrera Z2 / &#128692; Bici Estática. Progresión de 3-5 series por fase (Descarga, Base, Carga y Pico) + Benchmark final.</em>
+      <strong>&#128170; Journey Fuerza e Hipertrofia (8 o 12 semanas · Series + Superseries A/B):</strong><br>
+      Los días de <strong>Fuerza (D1 y D2 en 4-5d; D1 y D3 en 3d)</strong> trabajan por <strong>series completas con descanso real (90-120 s)</strong>; los días de <strong>Hipertrofia (D3 y D4 en 4-5d; D2 en 3d)</strong> usan <strong>Superseries A/B</strong> emparejando antagonistas para ganar densidad y ahorrar tiempo.<br>
+      <em>3 días = Full Body Fuerza/Hipertrofia &bull; 4 días = Torso / Pierna 2x/sem &bull; 5 días = Torso / Pierna + &#127939; Carrera Z2 / &#128692; Bici Estática.</em>
     </div>
     <div id="plan-objetivo-hint-basicos" class="plan-obj-hint basicos">
       <strong>&#129521; Journey Básicos (8 o 12 semanas · Series de Fuerza + Circuitos):</strong><br>
@@ -2452,6 +2478,16 @@
       <strong>&#129466; Journey Calistenia Lastrada (100 % Básicos + Chaleco progresivo):</strong><br>
       Básicos puros y seguros con lastre (<em>Pull Ups, Inverted Rows, Ring Dips, Push Ups y variantes, Squats, Lunges, Step Ups, Hip Thrusts, Core y Burpees</em>), evitando saltos pliométricos altos o invertidos con chaleco.<br>
       <em>El chaleco se activa solo y progresa por bloque (Base → +2 kg Carga → +4 kg Pico · Descarga -2 kg). Los días de fuerza (D1 en 3 días; D1 y D2 en 4-5 días) usan formato <strong>Series (90-120 s desc.)</strong> para sostener técnica y lastre pesado, con ratio Empuje/Tracción 1:1 y recorte automático de reps.</em>
+    </div>
+    <div id="plan-objetivo-hint-barra" class="plan-obj-hint barra">
+      <strong>&#129336; Journey Barra &amp; Anillas (Gimnástica y Control · 8 o 12 semanas):</strong><br>
+      Exprime los 25 ejercicios de barra y anillas (<em>Ring Dips, Ring Push Ups, Ring Rows, Face Pulls, Ab Rollouts, Hamstring Curls, Chin/Pull/Chest-to-Bar/Archer Pull Ups, Toes To Bar, Wipers</em>) junto a <em>Pistol Squats</em> y <em>HSPU</em>.<br>
+      <em>Combina <strong>Series</strong> de fuerza estricta, <strong>Superseries A/B</strong> de hipertrofia en anillas y acondicionamiento EMOM/For Time, con progresiones automáticas desbloqueadas en todas las cadenas.</em>
+    </div>
+    <div id="plan-objetivo-hint-kb" class="plan-obj-hint kb">
+      <strong>&#128276; Journey Kettlebell Hardstyle &amp; Potencia (1 y 2 KB · 8 o 12 semanas):</strong><br>
+      Programa específico para tus 67 ejercicios de kettlebell: combina <strong>Grinds pesados</strong> en Series y Superseries A/B (<em>Presses, Front/Goblet Squat, Remos, Deadlifts, Carries y Windmills</em>) con <strong>Balísticos de potencia</strong> en EMOM/AMRAP (<em>Swings, Cleans, High Pull y Snatches</em>).<br>
+      <em>3 días = Full Body Hardstyle &bull; 4 días = Grinds / Pierna / Balísticos / Superseries &amp; Carry &bull; 5 días añade Carrera Base Z2 / Bici Estática.</em>
     </div>
     <button type="button" class="btn-start-wod" style="margin-top:14px;" onclick="crearNuevoPlan()">&#128640; Crear Mi Plan</button>
   </div>
@@ -4154,6 +4190,20 @@ function renderRutina() {
         planBannerHtml = `
           <div class="plan-ctx-banner">
             <span>&#129466; Calistenia Lastrada (${kgSes} kg) · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk}</span>
+            <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
+          </div>`;
+      } else if (planActivo.objetivo === "BARRA_ANILLAS") {
+        const blk = getBloqueSemana(ses.semana, planActivo.semanas);
+        planBannerHtml = `
+          <div class="plan-ctx-banner">
+            <span>&#129336; Barra &amp; Anillas · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk} (Gimnástica ancla)</span>
+            <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
+          </div>`;
+      } else if (planActivo.objetivo === "KETTLEBELL_PRO") {
+        const blk = getBloqueSemana(ses.semana, planActivo.semanas);
+        planBannerHtml = `
+          <div class="plan-ctx-banner">
+            <span>&#128276; Kettlebell Hardstyle · Sem ${ses.semana} Día ${ses.dia} · Bloque ${blk} (Ancla KB)</span>
             <button type="button" class="btn-mini load" onclick="rotarEjerciciosBloqueActual()">&#8635; Rotar bloque</button>
           </div>`;
       } else {
@@ -6454,6 +6504,18 @@ function getBenchmarkNombres(eq, objetivo = "GENERAL", nivel = "EXIGENTE") {
     // Cindy lastrado clásico con chaleco (Exigente / A Tope)
     return ["Pull Ups", "Push Ups", "Bodyweight Squats"];
   }
+  if (objetivo === "BARRA_ANILLAS") {
+    if (nivel === "MODERADO") {
+      return ["Ring Rows", "Ring Push Ups", "Bodyweight Squats", "Hanging Knee Raises"];
+    }
+    return ["Pull Ups", "Ring Dips", "Assisted Pistol Squats", "Toes To Bar"];
+  }
+  if (objetivo === "KETTLEBELL_PRO") {
+    if (eq === "1 Kettlebell" || nivel === "MODERADO") {
+      return ["2 Handed Kettlebell Swings", "Goblet Squat", "Single Arm Push Press", "Single Arm Row", "Single Arm Farmer Carry"];
+    }
+    return ["2 Handed Kettlebell Swings", "Front Squat", "Double Kb Overhead Press", "Double Kettlebell Row", "Double Kettlebell Farmer Carry"];
+  }
   // Estilo Cindy: básicos de tracción, empuje y pierna sin pausas
   if (eq === "BODYWEIGHT_ALL") {
     if (nivel === "MODERADO") {
@@ -6502,7 +6564,7 @@ function registrarBenchmarkSiAplica(tiempoSegs) {
   const prev = sameHist.length > 0 ? sameHist[sameHist.length - 1] : null;
   const registro = {
     objetivo: objCur,
-    plan: objCur === "HYROX" ? `HYROX ${planActivo.semanas} sem` : (objCur === "CALISTENIA_CHALECO" ? `Calistenia ${clampChalecoKg(planActivo.chalecoKgBase || 8)}kg · ${planActivo.semanas} sem` : (objCur === "FUERZA_HIPERTROFIA" ? `Fuerza/Hip. ${planActivo.semanas} sem` : (objCur === "BASICOS" ? `Básicos ${planActivo.semanas} sem` : `General ${planActivo.semanas} sem`))),
+    plan: objCur === "HYROX" ? `HYROX ${planActivo.semanas} sem` : (objCur === "CALISTENIA_CHALECO" ? `Calistenia ${clampChalecoKg(planActivo.chalecoKgBase || 8)}kg · ${planActivo.semanas} sem` : (objCur === "BARRA_ANILLAS" ? `Barra/Anillas ${planActivo.semanas} sem` : (objCur === "KETTLEBELL_PRO" ? `Kettlebell ${planActivo.semanas} sem` : (objCur === "FUERZA_HIPERTROFIA" ? `Fuerza/Hip. ${planActivo.semanas} sem` : (objCur === "BASICOS" ? `Básicos ${planActivo.semanas} sem` : `General ${planActivo.semanas} sem`))))),
     eq: eqCur,
     tiempoSegs,
     tiempoTxt: formatTime(tiempoSegs),
@@ -6667,28 +6729,98 @@ function getProgsExcluidasParaSesion(plan, sesion) {
     PROGRESIONES_DEF.forEach(p => excl.add(p.id));
     return excl;
   }
+  // En Journey Barra & Anillas repartimos las cadenas gimnásticas por día sin duplicarlas en la misma semana
+  if (plan.objetivo === "BARRA_ANILLAS") {
+    if (plan.dias >= 4) {
+      if (sesion.dia === 1) {
+        excl.add("pierna_bw");
+        excl.add("bisagra_anillas");
+        excl.add("core_bw");
+      } else if (sesion.dia === 2) {
+        excl.add("empuje_bw");
+        excl.add("empuje_anillas");
+        excl.add("traccion_barra");
+        excl.add("core_barra");
+      } else if (sesion.dia === 3) {
+        excl.add("pierna_bw");
+        excl.add("bisagra_anillas");
+        excl.add("core_barra");
+        excl.add("empuje_bw");
+      } else {
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      }
+      return excl;
+    } else {
+      if (sesion.dia === 1) {
+        excl.add("bisagra_anillas");
+        excl.add("core_bw");
+      } else if (sesion.dia === 2) {
+        excl.add("empuje_anillas");
+        excl.add("traccion_barra");
+        excl.add("pierna_bw");
+        excl.add("core_barra");
+      } else {
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      }
+      return excl;
+    }
+  }
+  // En Journey Kettlebell Hardstyle repartimos bisagra_kb, empuje_kb y pierna_kb por día protagonista
+  if (plan.objetivo === "KETTLEBELL_PRO") {
+    if (plan.dias >= 4) {
+      if (sesion.dia === 1) {
+        excl.add("pierna_kb");
+        excl.add("bisagra_kb");
+      } else if (sesion.dia === 2) {
+        excl.add("empuje_kb");
+        excl.add("bisagra_kb");
+      } else if (sesion.dia === 3) {
+        excl.add("empuje_kb");
+        excl.add("pierna_kb");
+      } else {
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      }
+      return excl;
+    } else {
+      if (sesion.dia === 1) {
+        excl.add("bisagra_kb");
+      } else if (sesion.dia === 2) {
+        excl.add("empuje_kb");
+        excl.add("pierna_kb");
+      } else {
+        PROGRESIONES_DEF.forEach(p => excl.add(p.id));
+      }
+      return excl;
+    }
+  }
   // En Journey Fuerza e Hipertrofia asignamos cada progresión a su día protagonista sin duplicar en la misma semana
   if (plan.objetivo === "FUERZA_HIPERTROFIA") {
     if (plan.dias >= 4) {
       if (sesion.dia === 1) {
-        // D1 Torso Fuerza: Empuje + Core
+        // D1 Torso Fuerza: Empuje (suelo/KB/anillas) + Core suelo
         excl.add("traccion_barra");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
+        excl.add("core_barra");
       } else if (sesion.dia === 2) {
-        // D2 Tren Inferior Fuerza: Pierna + Bisagra
+        // D2 Tren Inferior Fuerza: Pierna + Bisagra (KB/anillas)
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("traccion_barra");
         excl.add("core_bw");
+        excl.add("core_barra");
       } else if (sesion.dia === 3) {
-        // D3 Torso Hipertrofia: Tracción
+        // D3 Torso Hipertrofia (Superseries): Tracción barra/anillas + Core barra
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
         excl.add("core_bw");
       } else {
         // D4 Tren Inferior & Cadena Posterior: variantes complementarias sin repetir D2
@@ -6696,13 +6828,16 @@ function getProgsExcluidasParaSesion(plan, sesion) {
       }
       return excl;
     } else {
-      // 3 días Full Body Fuerza/Hipertrofia: D1 Empuje+Pierna+Core; D2 Tracción+Bisagra; D3 complementarios
+      // 3 días Full Body Fuerza/Hipertrofia: D1 Empuje+Pierna+Core suelo; D2 Tracción+Bisagra+Core barra; D3 complementarios
       if (sesion.dia === 1) {
         excl.add("traccion_barra");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
+        excl.add("core_barra");
       } else if (sesion.dia === 2) {
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("core_bw");
@@ -6716,40 +6851,49 @@ function getProgsExcluidasParaSesion(plan, sesion) {
   if (plan.objetivo === "BASICOS") {
     if (plan.dias >= 4) {
       if (sesion.dia === 1) {
-        // D1 Torso Fuerza: progresión de Empuje + Core; deja Tracción libre para complementar D4
+        // D1 Torso Fuerza: Empuje (suelo/KB/anillas) + Core suelo; deja Tracción y Core barra para D4
         excl.add("traccion_barra");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
+        excl.add("core_barra");
       } else if (sesion.dia === 2) {
-        // D2 Tren Inferior: progresión de Pierna + Bisagra
+        // D2 Tren Inferior: Pierna + Bisagra (KB/anillas)
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("traccion_barra");
         excl.add("core_bw");
+        excl.add("core_barra");
       } else if (sesion.dia === 3) {
         // D3 Metabólico / Full Body: sin sobreescribir por progresiones para evitar solapar con D1/D2/D4 y proteger Tabata
         PROGRESIONES_DEF.forEach(p => excl.add(p.id));
       } else if (sesion.dia === 4) {
-        // D4 Tracción, Cadena Posterior & Carry: progresión de Tracción; excluye bisagra_kb (ya en D2) y core_bw (ya en D1)
+        // D4 Tracción, Cadena Posterior & Carry: Tracción barra/anillas + Core barra
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
         excl.add("core_bw");
       }
       return excl;
     } else {
-      // 3 días Full Body Básicos: D1 Fuerza lleva Empuje+Pierna+Core; D2 Metabólico libre; D3 Resistencia lleva Tracción+Bisagra
+      // 3 días Full Body Básicos: D1 Fuerza lleva Empuje+Pierna+Core suelo; D2 Metabólico libre; D3 Resistencia lleva Tracción+Bisagra+Core barra
       if (sesion.dia === 1) {
         excl.add("traccion_barra");
         excl.add("bisagra_kb");
+        excl.add("bisagra_anillas");
+        excl.add("core_barra");
       } else if (sesion.dia === 2) {
         PROGRESIONES_DEF.forEach(p => excl.add(p.id));
       } else {
         excl.add("empuje_bw");
         excl.add("empuje_kb");
+        excl.add("empuje_anillas");
         excl.add("pierna_bw");
         excl.add("pierna_kb");
         excl.add("core_bw");
@@ -6776,6 +6920,7 @@ function getOptsPatronesSesion(plan, sesion) {
   const preferCarryKB = Boolean(
     tieneKB && sesion && (
       (plan.objetivo === "HYROX" && (sesion.dia === 3 || sesion.dia === 4)) ||
+      (plan.objetivo === "KETTLEBELL_PRO") ||
       (plan.objetivo !== "HYROX" && plan.dias >= 4 && sesion.dia === 4)
     )
   );
@@ -6783,7 +6928,7 @@ function getOptsPatronesSesion(plan, sesion) {
   const modoClasico = Boolean(plan && (plan.objetivo === "BASICOS" || plan.objetivo === "CALISTENIA_CHALECO" || plan.objetivo === "FUERZA_HIPERTROFIA"));
   const soloCalisteniaLastrable = Boolean(plan && plan.objetivo === "CALISTENIA_CHALECO");
   const aptoTabata = Boolean(
-    plan && sesion && sesion.formato !== "SERIES" && plan.objetivo !== "HYROX" && plan.objetivo !== "CALISTENIA_CHALECO" && plan.objetivo !== "FUERZA_HIPERTROFIA" && (
+    plan && sesion && sesion.formato !== "SERIES" && sesion.formato !== "SUPERSERIES" && plan.objetivo !== "HYROX" && plan.objetivo !== "CALISTENIA_CHALECO" && plan.objetivo !== "FUERZA_HIPERTROFIA" && plan.objetivo !== "BARRA_ANILLAS" && plan.objetivo !== "KETTLEBELL_PRO" && (
       (plan.dias === 3 && sesion.dia === 2) ||
       (plan.dias >= 4 && sesion.dia === 3) ||
       sesion.formato === "TABATA"
@@ -6842,6 +6987,9 @@ function rotarEjerciciosBloqueActual() {
     if (planActivo.objetivo !== "CALISTENIA_CHALECO") {
       aplicarProgresionesARutina(planActivo.eq, true, progsExcl, esClasico ? null : evitar, esClasico, nivEf);
     }
+  }
+  if (sesion.formato === "SUPERSERIES" && rutinaActual.length >= 2) {
+    rutinaActual = ordenarParaSuperseries(rutinaActual);
   }
   const key = getAnclaKeySesion(sesion, planActivo.semanas);
   planActivo.anclasBloque[key] = rutinaActual.map(e => e.nombre);
@@ -7637,6 +7785,8 @@ function onPlanObjetivoChange() {
   const hintFuerza = document.getElementById("plan-objetivo-hint-fuerza");
   const hintBasicos = document.getElementById("plan-objetivo-hint-basicos");
   const hintChaleco = document.getElementById("plan-objetivo-hint-chaleco");
+  const hintBarra = document.getElementById("plan-objetivo-hint-barra");
+  const hintKB = document.getElementById("plan-objetivo-hint-kb");
   const chalecoWrap = document.getElementById("plan-chaleco-wrap");
   if (!objEl || !diasEl) return;
   const obj = objEl.value;
@@ -7644,7 +7794,13 @@ function onPlanObjetivoChange() {
   if (hintFuerza) hintFuerza.style.display = "none";
   if (hintBasicos) hintBasicos.style.display = "none";
   if (hintChaleco) hintChaleco.style.display = "none";
+  if (hintBarra) hintBarra.style.display = "none";
+  if (hintKB) hintKB.style.display = "none";
   if (chalecoWrap) chalecoWrap.style.display = "none";
+
+  if (eqEl) {
+    Array.from(eqEl.options).forEach(opt => { opt.disabled = false; });
+  }
 
   if (obj === "HYROX") {
     diasEl.value = "5";
@@ -7668,11 +7824,28 @@ function onPlanObjetivoChange() {
     }
     if (hintChaleco) hintChaleco.style.display = "block";
     if (chalecoWrap) chalecoWrap.style.display = "block";
+  } else if (obj === "BARRA_ANILLAS") {
+    diasEl.disabled = false;
+    if (eqEl) {
+      Array.from(eqEl.options).forEach(opt => {
+        opt.disabled = (opt.value !== "BODYWEIGHT_ALL");
+      });
+      eqEl.value = "BODYWEIGHT_ALL";
+    }
+    if (hintBarra) hintBarra.style.display = "block";
+  } else if (obj === "KETTLEBELL_PRO") {
+    diasEl.disabled = false;
+    if (eqEl) {
+      Array.from(eqEl.options).forEach(opt => {
+        opt.disabled = (opt.value !== "KB_ALL" && opt.value !== "1 Kettlebell");
+      });
+      if (eqEl.value !== "KB_ALL" && eqEl.value !== "1 Kettlebell") {
+        eqEl.value = "KB_ALL";
+      }
+    }
+    if (hintKB) hintKB.style.display = "block";
   } else {
     diasEl.disabled = false;
-  }
-  if (obj !== "CALISTENIA_CHALECO" && eqEl) {
-    Array.from(eqEl.options).forEach(opt => { opt.disabled = false; });
   }
 }
 
@@ -7729,35 +7902,35 @@ function getRutinaFijaHyrox(eq, blk, dia, esTaper = false, nivel = "EXIGENTE") {
         },
         2: {
           1: ["Decline Push Up", "Shoulder Taps", "Diamond Push Ups", "Side Plank With Rotation"],
-          3: ["Step Up To Knee Drive", "Single Leg Hip Thrusts", "Lunge", "Prone Back Extension"],
-          5: ["Burpees", "Decline Push Up", "Lunge", "Spider Man Crawls", "Step Up To Knee Drive"]
+          3: ["Bulgarian Split Squats", "Single Leg Hip Thrusts", "Step Up To Knee Drive", "Prone Back Extension"],
+          5: ["Burpees", "Decline Push Up", "Bulgarian Split Squats", "Spider Man Crawls", "Step Up To Knee Drive"]
         },
         3: {
           1: ["Pike Push Ups", "V-Sit Kickouts", "Decline Push Up", "Side Plank With Rotation"],
-          3: ["High Step Ups", "Single Leg Hip Thrusts", "Banded Split Squats", "Prone Back Extension"],
-          5: ["Burpees", "Crossover Push Ups", "Banded Split Squats", "Lateral Beast Crawls", "High Step Ups"]
+          3: ["Bulgarian Split Squats", "Single Leg Hip Thrusts", "High Step Ups", "Prone Back Extension"],
+          5: ["Burpees", "Crossover Push Ups", "Bulgarian Split Squats", "Lateral Beast Crawls", "High Step Ups"]
         }
       };
       res = (mapBW[b] && mapBW[b][d]) ? mapBW[b][d] : mapBW[1][1];
     }
   } else if (eq === "BODYWEIGHT_ALL") {
-    if (esTaper) res = ["Burpees", "Inverted Rows", "Bodyweight Squats", "Push Ups"];
+    if (esTaper) res = ["Burpees", "Ring Rows", "Bodyweight Squats", "Push Ups"];
     else {
       const mapBWA = {
         1: {
-          1: ["Inverted Rows", "Push Ups", "Pull Ups", "Plank"],
-          3: ["Bodyweight Squats", "Single Leg Hip Thrusts", "Lunge", "Side Plank"],
-          5: ["Burpees", "Inverted Rows", "Lunge", "Push Ups", "Single Leg Hip Thrusts", "Lateral Beast Crawls"]
+          1: ["Ring Rows", "Push Ups", "Chin Ups", "Dead Hang"],
+          3: ["Bodyweight Squats", "Ring Glute Bridge", "Lunge", "Side Plank"],
+          5: ["Burpees", "Ring Rows", "Lunge", "Push Ups", "Ring Glute Bridge", "Dead Hang"]
         },
         2: {
-          1: ["Pull Ups", "Decline Push Up", "Inverted Rows", "Toes To Bar"],
-          3: ["Step Up To Knee Drive", "Single Leg Hip Thrusts", "Lunge", "Side Plank With Rotation"],
-          5: ["Burpees", "Pull Ups", "Lunge", "Decline Push Up", "Single Leg Hip Thrusts", "Spider Man Crawls"]
+          1: ["Chin Ups", "Ring Push Ups", "Inverted Rows", "Hanging Leg Raises"],
+          3: ["Bulgarian Split Squats", "Ring Hamstring Curls", "Step Up To Knee Drive", "Side Plank With Rotation"],
+          5: ["Burpees", "Chin Ups", "Bulgarian Split Squats", "Decline Push Up", "Ring Hamstring Curls", "Spider Man Crawls"]
         },
         3: {
           1: ["Pull Ups", "Pike Push Ups", "Inverted Rows On Dip Bar", "Toes To Bar"],
-          3: ["High Step Ups", "Single Leg Hip Thrusts", "Banded Split Squats", "V-Sit Kickouts"],
-          5: ["Burpees", "Pull Ups", "Banded Split Squats", "Decline Push Up", "Single Leg Hip Thrusts", "Side Plank With Rotation"]
+          3: ["Bulgarian Split Squats", "Ring Hamstring Curls", "High Step Ups", "Hanging Leg Raises"],
+          5: ["Burpees", "Pull Ups", "Bulgarian Split Squats", "Ring Push Ups", "Ring Hamstring Curls", "Dead Hang"]
         }
       };
       res = (mapBWA[b] && mapBWA[b][d]) ? mapBWA[b][d] : mapBWA[1][1];
@@ -7899,7 +8072,7 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
           {
             fmt: "SERIES", enf: "Pierna (Sentadilla / Zancada)", cant: 4, etiqueta: "Tren Inferior Lastrado (Fuerza)",
             patrones: [
-              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Assisted Pistol Squats"] },
+              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Bodyweight Squats", "Assisted Pistol Squats"] },
               { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Lunge", "Reverse Lunge To Knee Drive", "Banded Split Squats"] },
               { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Step Ups", "High Step Ups"] },
               { cat: "Bisagra / Cadena Posterior", n: 1 }
@@ -7910,7 +8083,7 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
             fmt: "AMRAP", enf: "FULL", cant: 4, etiqueta: "Full Body Metabólico Lastrado",
             patrones: [
               { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Decline Push Up", "Crossover Push Ups"] },
-              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Lunge", "Step Ups"] },
+              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Bulgarian Split Squats", "Lunge", "Step Ups"] },
               { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Shoulder Taps", "Spider Man Crawls", "Lateral Beast Crawls"] },
               { cat: "Cardio / Metabólico", n: 1, preferNombres: ["Burpees"] }
             ],
@@ -7931,29 +8104,29 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
             // D1 Torso Fuerza: emparejamiento Push/Pull equilibrado por series con descanso real
             fmt: "SERIES", enf: "Empuje (Hombro / Pecho)", cant: 4, etiqueta: "Torso Fuerza Lastrado (Empuje + Tracción)",
             patrones: [
-              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Decline Push Up", "Diamond Push Ups"] },
-              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows"] },
-              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Crossover Push Ups", "Tricep Push Ups", "Pike Push Ups"] },
-              { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Toes To Bar", "Plank", "Shoulder Taps"] }
+              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Straight Bar Dips", "Ring Push Ups", "Decline Push Up", "Diamond Push Ups"] },
+              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Chest-to-Bar Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows"] },
+              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Push Ups", "Crossover Push Ups", "Tricep Push Ups", "Pike Push Ups"] },
+              { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Raises", "Hanging Knee Raises", "Toes To Bar", "Plank", "Shoulder Taps"] }
             ],
             warmupTipo: "UPPER"
           },
           {
             fmt: "SERIES", enf: "Pierna (Sentadilla / Zancada)", cant: 4, etiqueta: "Tren Inferior Lastrado (Fuerza)",
             patrones: [
-              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Assisted Pistol Squats"] },
+              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Bodyweight Squats", "Assisted Pistol Squats"] },
               { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Lunge", "Reverse Lunge To Knee Drive", "Banded Split Squats"] },
               { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Step Ups", "High Step Ups"] },
-              { cat: "Bisagra / Cadena Posterior", n: 1 }
+              { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] }
             ],
             warmupTipo: "LOWER"
           },
           {
             fmt: "AMRAP", enf: "FULL", cant: 4, etiqueta: "Full Body Metabólico Lastrado",
             patrones: [
-              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Inverted Rows", "Inverted Rows On Dip Bar", "Pull Ups"] },
-              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Decline Push Up", "Crossover Push Ups", "Diamond Push Ups"] },
-              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Lunge", "Step Ups"] },
+              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Inverted Rows", "Inverted Rows On Dip Bar", "Chin Ups", "Pull Ups"] },
+              { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Push Ups", "Decline Push Up", "Crossover Push Ups", "Diamond Push Ups"] },
+              { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Bulgarian Split Squats", "Lunge", "Step Ups"] },
               { cat: "Cardio / Metabólico", n: 1, preferNombres: ["Burpees"] }
             ],
             warmupTipo: "FULL"
@@ -7962,10 +8135,10 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
             // D4 Tracción, Cadena Posterior & Core: sube Bisagra a 2x/sem, ratio Push/Pull 1:1 y piernas frescas para Carrera D5
             fmt: "EMOM", enf: "Tracción / Potencia", cant: 4, etiqueta: "Tracción, Cadena Posterior & Core Lastrado",
             patrones: [
-              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Inverted Rows On Dip Bar"] },
-              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Inverted Rows", "Inverted Rows On Dip Bar"] },
-              { cat: "Bisagra / Cadena Posterior", n: 1 },
-              { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank", "Side Plank With Rotation", "Shoulder Taps", "Spider Man Crawls", "Toes To Bar"] }
+              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Chin Ups", "Wide Grip Pull Ups", "Pull Ups", "Inverted Rows On Dip Bar"] },
+              { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Inverted Rows", "Inverted Rows On Dip Bar"] },
+              { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+              { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Raises", "Hanging Knee Raises", "Side Plank", "Side Plank With Rotation", "Shoulder Taps", "Toes To Bar"] }
             ],
             warmupTipo: "UPPER"
           }
@@ -7977,7 +8150,7 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
           fmt: "SERIES", enf: "FULL", cant: 4, etiqueta: "Fuerza Calistenia Lastrada",
           patrones: [
             { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Decline Push Up", "Diamond Push Ups"] },
-            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Assisted Pistol Squats"] },
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Bodyweight Squats", "Assisted Pistol Squats"] },
             { cat: "Bisagra / Cadena Posterior", n: 1 },
             { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Plank", "Shoulder Taps"] }
           ],
@@ -7997,7 +8170,7 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
           fmt: "FORTIME", enf: "FULL", cant: 5, etiqueta: "Resistencia por Rondas",
           patrones: [
             { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Diamond Push Ups", "Pike Push Ups", "Decline Push Up", "Crossover Push Ups", "Push Ups"] },
-            { cat: "Pierna (Sentadilla / Zancada)", n: 2, preferNombres: ["Step Ups", "High Step Ups", "Bodyweight Squats", "Lunge"] },
+            { cat: "Pierna (Sentadilla / Zancada)", n: 2, preferNombres: ["Step Ups", "High Step Ups", "Bulgarian Split Squats", "Bodyweight Squats", "Lunge"] },
             { cat: "Bisagra / Cadena Posterior", n: 1 },
             { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank With Rotation", "Shoulder Taps", "Side Plank", "Plank"] }
           ],
@@ -8008,19 +8181,19 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
         {
           fmt: "SERIES", enf: "FULL", cant: 4, etiqueta: "Fuerza Calistenia Lastrada",
           patrones: [
-            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows"] },
-            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Decline Push Up", "Diamond Push Ups"] },
-            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bodyweight Squats", "Assisted Pistol Squats"] },
-            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Toes To Bar", "Plank", "Shoulder Taps"] }
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Chest-to-Bar Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Straight Bar Dips", "Ring Push Ups", "Decline Push Up", "Diamond Push Ups"] },
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Bulgarian Split Squats", "Bodyweight Squats", "Assisted Pistol Squats"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Raises", "Hanging Knee Raises", "Toes To Bar", "Plank", "Shoulder Taps"] }
           ],
           warmupTipo: "FULL"
         },
         {
           fmt: "AMRAP", enf: "FULL", cant: 4, etiqueta: "Metabólico Lastrado",
           patrones: [
-            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Inverted Rows", "Inverted Rows On Dip Bar"] },
-            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Ups", "Decline Push Up", "Crossover Push Ups"] },
-            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Lunge", "Reverse Lunge To Knee Drive", "Banded Split Squats"] },
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Inverted Rows", "Inverted Rows On Dip Bar", "Chin Ups"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Push Ups", "Decline Push Up", "Crossover Push Ups"] },
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Lunge", "Bulgarian Split Squats", "Reverse Lunge To Knee Drive", "Banded Split Squats"] },
             { cat: "Cardio / Metabólico", n: 1, preferNombres: ["Burpees"] }
           ],
           warmupTipo: "FULL"
@@ -8028,11 +8201,11 @@ function getPlantillasCalisteniaChaleco(eq, dias) {
         {
           fmt: "FORTIME", enf: "FULL", cant: 5, etiqueta: "Resistencia por Rondas",
           patrones: [
-            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows"] },
-            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Diamond Push Ups", "Tricep Push Ups", "Pike Push Ups", "Decline Push Up"] },
-            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Step Ups", "High Step Ups", "Bodyweight Squats"] },
-            { cat: "Bisagra / Cadena Posterior", n: 1 },
-            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Side Plank", "Shoulder Taps", "Spider Man Crawls", "Toes To Bar"] }
+            { cat: "Tracción / Potencia", n: 1, preferNombres: ["Wide Grip Pull Ups", "Chin Ups", "Pull Ups", "Ring Rows", "Inverted Rows"] },
+            { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Straight Bar Dips", "Ring Push Ups", "Diamond Push Ups", "Tricep Push Ups", "Decline Push Up"] },
+            { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Step Ups", "High Step Ups", "Bulgarian Split Squats", "Bodyweight Squats"] },
+            { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+            { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Raises", "Hanging Knee Raises", "Side Plank", "Shoulder Taps", "Toes To Bar"] }
           ],
           warmupTipo: "FULL"
         }
@@ -8299,10 +8472,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
 
     const d3 = sinBarra
       ? {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "Empuje (Hombro / Pecho)",
           cant: 4,
-          etiqueta: "Torso Hipertrofia (Empuje + Cadena Posterior + Core)",
+          etiqueta: "Torso Hipertrofia · Superseries A/B (Empuje + Cadena Post. + Core)",
           patrones: [
             { cat: "Empuje (Hombro / Pecho)", n: 2 },
             { cat: "Bisagra / Cadena Posterior", n: 1 },
@@ -8311,10 +8484,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
           warmupTipo: "UPPER"
         }
       : {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "Tracción / Potencia",
           cant: 4,
-          etiqueta: "Torso Hipertrofia (Tracción + Empuje + Core)",
+          etiqueta: "Torso Hipertrofia · Superseries A/B (Tracción + Empuje + Core)",
           patrones: [
             { cat: "Tracción / Potencia", n: 2 },
             { cat: "Empuje (Hombro / Pecho)", n: 1 },
@@ -8325,10 +8498,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
 
     const d4 = soloBW
       ? {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "Pierna (Sentadilla / Zancada)",
           cant: 4,
-          etiqueta: "Tren Inferior Hipertrofia (Unilateral + Glúteo + Core)",
+          etiqueta: "Tren Inferior Hipertrofia · Superseries A/B (Unilateral + Glúteo + Core)",
           patrones: [
             { cat: "Pierna (Sentadilla / Zancada)", n: 2 },
             { cat: "Bisagra / Cadena Posterior", n: 1 },
@@ -8337,10 +8510,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
           warmupTipo: "LOWER"
         }
       : {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "Bisagra / Cadena Posterior",
           cant: 4,
-          etiqueta: "Tren Inferior & Cadena Posterior (Bisagra + Pierna + Carry)",
+          etiqueta: "Tren Inferior & Cadena Posterior · Superseries A/B (Bisagra + Pierna + Carry)",
           patrones: [
             { cat: "Bisagra / Cadena Posterior", n: 2 },
             { cat: "Pierna (Sentadilla / Zancada)", n: 1 },
@@ -8369,10 +8542,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
           warmupTipo: "FULL"
         },
         {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "FULL",
           cant: 4,
-          etiqueta: "Full Body Hipertrofia & Cadena Posterior",
+          etiqueta: "Full Body Hipertrofia · Superseries A/B",
           patrones: [
             { cat: "Pierna (Sentadilla / Zancada)", n: 1 },
             { cat: "Empuje (Hombro / Pecho)", n: 2 },
@@ -8409,10 +8582,10 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
           warmupTipo: "FULL"
         },
         {
-          fmt: "SERIES",
+          fmt: "SUPERSERIES",
           enf: "FULL",
           cant: 4,
-          etiqueta: "Full Body Hipertrofia & Cadena Posterior",
+          etiqueta: "Full Body Hipertrofia · Superseries A/B",
           patrones: [
             { cat: "Bisagra / Cadena Posterior", n: 1 },
             { cat: "Empuje (Hombro / Pecho)", n: 1 },
@@ -8438,6 +8611,225 @@ function getPlantillasFuerzaHipertrofia(eq, dias) {
       ];
 }
 
+function getPlantillasBarraAnillas(eq, dias) {
+  if (dias >= 4) {
+    return [
+      {
+        fmt: "SERIES",
+        enf: "Empuje (Hombro / Pecho)",
+        cant: 4,
+        etiqueta: "Torso Fuerza (Barra & Anillas)",
+        patrones: [
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Straight Bar Dips", "Ring Push Ups"] },
+          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Chest-to-Bar Pull Ups", "Archer Pull Ups", "Inverted Rows"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Pike Push Ups", "Hand Stand Push Ups", "Decline Push Up", "Diamond Push Ups"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Toes To Bar", "Hanging Leg Raises", "Hanging Knee Raises", "Hanging Leg Wipers"] }
+        ],
+        warmupTipo: "UPPER"
+      },
+      {
+        fmt: "SERIES",
+        enf: "Pierna (Sentadilla / Zancada)",
+        cant: 4,
+        etiqueta: "Tren Inferior & Cadena Posterior en Anillas",
+        patrones: [
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Pistol Squats", "Assisted Pistol Squats", "Bulgarian Split Squats", "Single Leg Squats"] },
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["High Step Ups", "Lunge", "Bodyweight Squats", "Step Ups"] },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["L-Sit", "Dead Hang", "Plank", "V-Sit Kickouts"] }
+        ],
+        warmupTipo: "LOWER"
+      },
+      {
+        fmt: "SUPERSERIES",
+        enf: "Tracción / Potencia",
+        cant: 4,
+        etiqueta: "Superseries Anillas (Hipertrofia & Control)",
+        patrones: [
+          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Ring Face Pulls", "Ring Bicep Curls", "Wide Grip Pull Ups"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Ring Tricep Extensions", "Ring Dips", "Tricep Push Ups"] },
+          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Commando Pull Ups", "Inverted Rows On Dip Bar", "Inverted Rows", "Chin Ups"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "L-Sit Chin Ups", "Hanging Leg Raises", "Hanging Knee Raises"] }
+        ],
+        warmupTipo: "UPPER"
+      },
+      {
+        fmt: "EMOM",
+        enf: "FULL",
+        cant: 4,
+        etiqueta: "Acondicionamiento Gimnástico & Cadena Posterior",
+        patrones: [
+          { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Ring Rows", "Inverted Rows"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Straight Bar Dips", "Push Ups", "Decline Push Up"] },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "Hanging Leg Raises", "Hanging Knee Raises", "Dead Hang"] }
+        ],
+        warmupTipo: "FULL"
+      }
+    ];
+  }
+
+  // 3 días: Full Body Gimnástico (Barra & Anillas)
+  return [
+    {
+      fmt: "SERIES",
+      enf: "FULL",
+      cant: 4,
+      etiqueta: "Fuerza Gimnástica (Anillas & Barra)",
+      patrones: [
+        { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Straight Bar Dips", "Ring Push Ups"] },
+        { cat: "Tracción / Potencia", n: 1, preferNombres: ["Pull Ups", "Chin Ups", "Chest-to-Bar Pull Ups", "Inverted Rows"] },
+        { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Pistol Squats", "Assisted Pistol Squats", "Bulgarian Split Squats", "Bodyweight Squats"] },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Toes To Bar", "Hanging Leg Raises", "Hanging Knee Raises", "Hanging Leg Wipers"] }
+      ],
+      warmupTipo: "FULL"
+    },
+    {
+      fmt: "SUPERSERIES",
+      enf: "FULL",
+      cant: 4,
+      etiqueta: "Superseries Anillas & Cadena Posterior",
+      patrones: [
+        { cat: "Tracción / Potencia", n: 1, preferNombres: ["Ring Rows", "Ring Face Pulls", "Ring Bicep Curls", "Inverted Rows On Dip Bar"] },
+        { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Push Ups", "Ring Tricep Extensions", "Pike Push Ups", "Hand Stand Push Ups"] },
+        { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge"] },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Ring Ab Rollouts", "L-Sit", "Dead Hang"] }
+      ],
+      warmupTipo: "FULL"
+    },
+    {
+      fmt: "EMOM",
+      enf: "FULL",
+      cant: 5,
+      etiqueta: "Resistencia Gimnástica & Control",
+      patrones: [
+        { cat: "Tracción / Potencia", n: 1, preferNombres: ["Wide Grip Pull Ups", "Commando Pull Ups", "Archer Pull Ups", "Ring Rows", "Inverted Rows"] },
+        { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Ring Dips", "Straight Bar Dips", "Diamond Push Ups", "Tricep Push Ups"] },
+        { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["High Step Ups", "Bulgarian Split Squats", "Lunge", "Step Ups"] },
+        { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Ring Hamstring Curls", "Ring Glute Bridge", "Single Leg Hip Thrusts"] },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Hanging Leg Wipers", "L-Sit Chin Ups", "Ring Ab Rollouts", "Hanging Knee Raises"] }
+      ],
+      warmupTipo: "FULL"
+    }
+  ];
+}
+
+function getPlantillasKettlebellPro(eq, dias) {
+  const es1KB = (eq === "1 Kettlebell");
+  const prefPress = es1KB
+    ? ["Single Arm Press", "Single Arm Overhead Press", "Alternating Floor Press", "One Arm Kettlebell Bench Press", "Standing Offset Kb Press"]
+    : ["Double Kb Overhead Press", "See-Saw Press", "Double Rotational Kettlebell Press", "Single Arm Press", "Single Arm Overhead Press"];
+  const prefRow = es1KB
+    ? ["Single Arm Row", "Alternating Rows", "Renegade Rows"]
+    : ["Double Kettlebell Row", "Single Arm Row", "Alternating Rows", "Renegade Rows"];
+  const prefSquat = es1KB
+    ? ["Goblet Squat", "Goblet Squat Press Outs", "Bottoms Up Squat", "Unilateral Squat"]
+    : ["Front Squat", "Goblet Squat", "Double Kb Overhead Split Squats", "Goblet Squat Press Outs"];
+  const prefCarry = es1KB
+    ? ["Single Arm Farmer Carry", "Single Arm Farmer Carry With Bands", "Windmill", "Half Kneeling Offset Kettlebell Get Up"]
+    : ["Double Kettlebell Farmer Carry", "Double Farmer Carry", "Single Arm Farmer Carry", "Double Kb Windmill"];
+
+  if (dias >= 4) {
+    return [
+      {
+        fmt: "SERIES",
+        enf: "Empuje (Hombro / Pecho)",
+        cant: 4,
+        etiqueta: "Grinds Torso KB (Press, Remo & Windmill)",
+        patrones: [
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: prefPress },
+          { cat: "Tracción / Potencia", n: 1, preferNombres: prefRow },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Alternating Floor Press", "One Arm Kettlebell Bench Press", "Push Ups On Kettlebells", "Single Arm Bottoms Up Press"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Windmill", "Double Kb Windmill", "Half Kneeling Windmill", "Half Kneeling Offset Kettlebell Get Up"] }
+        ],
+        warmupTipo: "UPPER"
+      },
+      {
+        fmt: "SERIES",
+        enf: "Pierna (Sentadilla / Zancada)",
+        cant: 4,
+        etiqueta: "Tren Inferior & Bisagra Pesada KB",
+        patrones: [
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: prefSquat },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Deadlifts", "Romanian Deadlifts"] },
+          { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Kettlebell Lunge", "Reverse Lunge (With Goblet Hold)", "Tactical Lunge", "Overhead Reverse Lunge"] },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Single Leg Deadlifts", "Single Leg Deadlifts (2 Kettlebells)", "Single Leg Deadlifts With One Kettlebell"] }
+        ],
+        warmupTipo: "LOWER"
+      },
+      {
+        fmt: "EMOM",
+        enf: "Tracción / Potencia",
+        cant: 4,
+        etiqueta: "Balísticos & Potencia (Swings, Cleans & Snatch)",
+        patrones: [
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["2 Handed Kettlebell Swings", "Single Arm Swings", "Hand To Hand Swings"] },
+          { cat: "Tracción / Potencia", n: 1, preferNombres: es1KB ? ["Single Arm Cleans", "High Pull", "Gorilla Cleans", "Step Back Snatch", "Step Back Clean"] : ["Double Kettlebell Cleans", "Single Arm Cleans", "High Pull", "Step Back Snatch", "Gorilla Cleans"] },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Press", "Single Arm Push Press", "See-Saw Press"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Kettlebell Sit Throughs", "Around The World", "Plank- Kb Rotation Drill", "Half Kneeling Windmill"] }
+        ],
+        warmupTipo: "FULL"
+      },
+      {
+        fmt: "SUPERSERIES",
+        enf: "Tracción / Potencia",
+        cant: 4,
+        etiqueta: "Superseries Hardstyle, Tracción & Carry",
+        patrones: [
+          { cat: "Tracción / Potencia", n: 1, preferNombres: prefRow },
+          { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: prefPress },
+          { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["2 Handed Kettlebell Swings", "Single Arm Swings", "Romanian Deadlifts"] },
+          { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: prefCarry, preferCarryKB: true }
+        ],
+        warmupTipo: "UPPER"
+      }
+    ];
+  }
+
+  // 3 días: Full Body Kettlebell Hardstyle & Potencia
+  return [
+    {
+      fmt: "SERIES",
+      enf: "FULL",
+      cant: 4,
+      etiqueta: "Grinds Fuerza KB (Press, Squat & Row)",
+      patrones: [
+        { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: prefPress },
+        { cat: "Tracción / Potencia", n: 1, preferNombres: prefRow },
+        { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: prefSquat },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: prefCarry, preferCarryKB: true }
+      ],
+      warmupTipo: "FULL"
+    },
+    {
+      fmt: "EMOM",
+      enf: "FULL",
+      cant: 4,
+      etiqueta: "Balísticos & Potencia KB (Swings, Cleans & Snatch)",
+      patrones: [
+        { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["2 Handed Kettlebell Swings", "Single Arm Swings", "Hand To Hand Swings"] },
+        { cat: "Tracción / Potencia", n: 1, preferNombres: es1KB ? ["Single Arm Cleans", "High Pull", "Gorilla Cleans", "Step Back Snatch", "Rotational Cleans"] : ["Double Kettlebell Cleans", "Single Arm Cleans", "High Pull", "Step Back Snatch"] },
+        { cat: "Empuje (Hombro / Pecho)", n: 1, preferNombres: ["Push Press", "Single Arm Push Press", "See-Saw Press"] },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: ["Half Kneeling Windmill", "Half Kneeling Offset Kettlebell Get Up", "Around The World", "Kettlebell Sit Throughs"] }
+      ],
+      warmupTipo: "FULL"
+    },
+    {
+      fmt: "SUPERSERIES",
+      enf: "FULL",
+      cant: 4,
+      etiqueta: "Superseries Hardstyle & Carry",
+      patrones: [
+        { cat: "Pierna (Sentadilla / Zancada)", n: 1, preferNombres: ["Kettlebell Lunge", "Reverse Lunge (With Goblet Hold)", "Tactical Lunge", "Side Lunge To Goblet Clean"] },
+        { cat: "Bisagra / Cadena Posterior", n: 1, preferNombres: ["Romanian Deadlifts", "Deadlifts", "Single Leg Deadlifts", "Single Leg Deadlifts (2 Kettlebells)"] },
+        { cat: "Tracción / Potencia", n: 1, preferNombres: prefRow },
+        { cat: "Core / Estabilidad / Carry", n: 1, preferNombres: prefCarry, preferCarryKB: true }
+      ],
+      warmupTipo: "FULL"
+    }
+  ];
+}
+
 function crearNuevoPlan() {
   const objetivoEl = document.getElementById("plan-objetivo");
   const objetivo = objetivoEl ? objetivoEl.value : "GENERAL";
@@ -8446,7 +8838,11 @@ function crearNuevoPlan() {
   const rawEq = document.getElementById("plan-eq").value || "ALL";
   const eq = objetivo === "CALISTENIA_CHALECO"
     ? (rawEq === "Peso Corporal / Cardio" ? "Peso Corporal / Cardio" : "BODYWEIGHT_ALL")
-    : rawEq;
+    : objetivo === "BARRA_ANILLAS"
+      ? "BODYWEIGHT_ALL"
+      : objetivo === "KETTLEBELL_PRO"
+        ? (rawEq === "1 Kettlebell" ? "1 Kettlebell" : "KB_ALL")
+        : rawEq;
   const chalecoKgBase = objetivo === "CALISTENIA_CHALECO"
     ? clampChalecoKg(document.getElementById("plan-chaleco-kg")?.value || chalecoConfig.kg || 8)
     : null;
@@ -8456,7 +8852,11 @@ function crearNuevoPlan() {
     ? getPlantillasCalisteniaChaleco(eq, dias)
     : objetivo === "FUERZA_HIPERTROFIA"
       ? getPlantillasFuerzaHipertrofia(eq, dias)
-      : getPlantillasGeneral(eq, dias);
+      : objetivo === "BARRA_ANILLAS"
+        ? getPlantillasBarraAnillas(eq, dias)
+        : objetivo === "KETTLEBELL_PRO"
+          ? getPlantillasKettlebellPro(eq, dias)
+          : getPlantillasGeneral(eq, dias);
   const hyroxMap = objetivo === "HYROX" ? getPlantillasHyrox(eq) : null;
   const sesiones = [];
   let idCounter = 1;
@@ -8637,8 +9037,8 @@ function crearNuevoPlan() {
         const tpl = objetivo === "HYROX" ? hyroxMap[d] : baseDias[(d - 1) % baseDias.length];
         let fmt = tpl.fmt;
         if (objetivo === "FUERZA_HIPERTROFIA") {
-          // Fuerza e Hipertrofia: todas las sesiones mantienen formato SERIES con descanso real
-          fmt = "SERIES";
+          // Fuerza e Hipertrofia: respeta SERIES en días de Fuerza y SUPERSERIES A/B en días de Hipertrofia
+          fmt = tpl.fmt || "SERIES";
         } else if (objetivo === "HYROX") {
           if (s % 2 === 0) {
             // Semanas pares en HYROX: D1 (Series -> For Time) y D3 pasan a For Time; D4 Simulación pasa a AMRAP
@@ -8654,14 +9054,27 @@ function crearNuevoPlan() {
             if (d === 3) fmt = "EMOM";
             else if (d === 4) fmt = "FORTIME";
           }
+        } else if (objetivo === "BARRA_ANILLAS") {
+          // Mantiene SERIES en fuerza y SUPERSERIES en hipertrofia; el día de acondicionamiento alterna EMOM / FORTIME
+          if (dias === 3 && s % 2 === 0 && d === 3) fmt = "FORTIME";
+          else if (dias >= 4 && s % 2 === 0 && d === 4) fmt = "FORTIME";
+        } else if (objetivo === "KETTLEBELL_PRO") {
+          // Mantiene SERIES en Grinds; Balísticos alterna EMOM / AMRAP y Superseries alterna SUPERSERIES / FORTIME
+          if (dias === 3 && s % 2 === 0) {
+            if (d === 2) fmt = "AMRAP";
+            else if (d === 3) fmt = "FORTIME";
+          } else if (dias >= 4 && s % 2 === 0) {
+            if (d === 3) fmt = "AMRAP";
+            else if (d === 4) fmt = "FORTIME";
+          }
         } else if (dias === 3 && s % 2 === 0) {
           // D1 Fuerza + Control mantiene SERIES; D2 y D3 rotan formatos metabólicos
           if (d === 2) fmt = "TABATA";
           else if (d === 3) fmt = "EMOM";
         } else if (dias >= 4 && s % 2 === 0) {
-          // D1 Torso Fuerza y D2 Tren Inferior mantienen SERIES; D3 pasa a Tabata y D4 a For Time
+          // D1 Torso Fuerza y D2 Tren Inferior mantienen SERIES; D3 pasa a Tabata y D4 a Superseries A/B
           if (d === 3) fmt = "TABATA";
-          else if (d === 4) fmt = "FORTIME";
+          else if (d === 4) fmt = "SUPERSERIES";
         }
         sesiones.push({
           id: idCounter++,
@@ -8768,6 +9181,9 @@ function calcularParametrosSesionPlan(plan, sesion, express = false) {
     if (sesion.formato === "SERIES") {
       return { sets: 2, restSec: 60, resumen: "⚡ Express · 2 Series/ej. (60s desc.)" };
     }
+    if (sesion.formato === "SUPERSERIES") {
+      return { sets: 2, restSec: 45, superset: true, resumen: "⚡ Express · Superseries A/B 2x (45s desc.)" };
+    }
     const rounds = nEx === 5 ? 10 : 12;
     return { work: 35, rest: 15, rounds, resumen: `⚡ Express · Tabata 35s/15s (${rounds} rondas)` };
   }
@@ -8847,8 +9263,25 @@ function calcularParametrosSesionPlan(plan, sesion, express = false) {
       : (delta >= 2 ? 30 : delta === 1 ? 40 : delta <= -1 ? 60 : 45);
     return { targetRounds: rounds, rounds, restSec, resumen: `${rounds} Rondas (${restSec}s desc.)` };
   }
+  if (sesion.formato === "SUPERSERIES") {
+    let sets, restSec;
+    if (delta <= -1) {
+      sets = 3;
+      restSec = 60;
+    } else if (delta === 0) {
+      sets = 4;
+      restSec = 60;
+    } else if (delta === 1) {
+      sets = (esPlan3Dias && nEx <= 4) ? 5 : 4;
+      restSec = 75;
+    } else {
+      sets = 5;
+      restSec = 75;
+    }
+    return { sets, restSec, superset: true, resumen: `Superseries A/B · ${sets}x (${restSec}s desc.)` };
+  }
   if (sesion.formato === "SERIES") {
-    const esFuerza = Boolean(plan && plan.objetivo === "FUERZA_HIPERTROFIA");
+    const esFuerza = Boolean(plan && (plan.objetivo === "FUERZA_HIPERTROFIA" || plan.objetivo === "BARRA_ANILLAS" || plan.objetivo === "KETTLEBELL_PRO"));
     const esCalistenia = Boolean(plan && plan.objetivo === "CALISTENIA_CHALECO");
     let sets, restSec;
     if (esFuerza || esCalistenia) {
@@ -9108,10 +9541,10 @@ function renderPlanUI() {
   activeEl.innerHTML = `
     <div class="plan-header-card compact">
       <div class="plan-top-row">
-        <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BASICOS" ? `&#129521; Journey Básicos · ${planActivo.semanas} Sem.` : `Plan ${planActivo.semanas} Sem. (${planActivo.dias} d/sem)`)))}</h2>
+        <h2 class="plan-title">${planActivo.objetivo === "HYROX" ? `&#128293; Journey HYROX · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `&#129466; Calistenia Lastrada · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BARRA_ANILLAS" ? `&#129336; Barra &amp; Anillas · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `&#128276; Kettlebell Hardstyle · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `&#128170; Fuerza e Hipertrofia · ${planActivo.semanas} Sem.` : (planActivo.objetivo === "BASICOS" ? `&#129521; Journey Básicos · ${planActivo.semanas} Sem.` : `Plan ${planActivo.semanas} Sem. (${planActivo.dias} d/sem)`)))))}</h2>
         <span class="plan-pct-inline">${hechas}/${total} (${pct}%)</span>
       </div>
-      <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici" : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · ${planActivo.dias} días/sem` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `100% Series · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BASICOS" ? `Básicos y progresiones · ${planActivo.dias} días/sem` : `${planActivo.dias} días/sem`)))}${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
+      <div class="plan-sub">${planActivo.objetivo === "HYROX" ? "3 Estaciones + 2 Carrera/Bici" : (planActivo.objetivo === "CALISTENIA_CHALECO" ? `Básicos calistenia · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BARRA_ANILLAS" ? `Gimnástica, anillas y barra · ${planActivo.dias} días/sem` : (planActivo.objetivo === "KETTLEBELL_PRO" ? `Grinds + Balísticos (${planActivo.eq === "1 Kettlebell" ? "1 KB" : "1-2 KB"}) · ${planActivo.dias} días/sem` : (planActivo.objetivo === "FUERZA_HIPERTROFIA" ? `Series + Superseries A/B · ${planActivo.dias} días/sem` : (planActivo.objetivo === "BASICOS" ? `Básicos y progresiones · ${planActivo.dias} días/sem` : `${planActivo.dias} días/sem`)))))}${omitidas > 0 ? ` &bull; ${omitidas} omitida${omitidas === 1 ? "" : "s"}` : ""}</div>
       <div class="plan-prog-bar"><div class="plan-prog-fill" style="width:${pct}%;"></div></div>
       <div class="plan-footer-row">
         <div class="plan-badges">
@@ -9254,9 +9687,15 @@ function cargarSesionPlan(sesionId, iniciarYa, opts = {}) {
           aplicarProgresionesARutina(planActivo.eq, true, progsExcl, esClasico ? null : evitarSet, esClasico, nivAncla);
         }
       }
+      if (sesion.formato === "SUPERSERIES" && rutinaActual.length >= 2) {
+        rutinaActual = ordenarParaSuperseries(rutinaActual);
+      }
       planActivo.anclasBloque[anclaKey] = rutinaActual.map(e => e.nombre);
       guardarPlan();
       guardarHistorialReciente(rutinaActual.map(e => e.nombre));
+    }
+    if (sesion.formato === "SUPERSERIES" && rutinaActual.length >= 2) {
+      rutinaActual = ordenarParaSuperseries(rutinaActual);
     }
     renderRutina();
   }
@@ -9776,7 +10215,7 @@ function exportarBackupJSON() {
   });
   const payload = {
     app: "GymPhone",
-    version: "9.106",
+    version: "9.108",
     exportadoEn: new Date().toISOString(),
     data
   };
