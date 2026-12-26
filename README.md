@@ -13,10 +13,10 @@
 <br>
 
 <p align="center">
-  <img src="screenshots/coach-hyrox.jpg" width="185" alt="Plan Coach HYROX" />
-  <img src="screenshots/coach-run.jpg" width="185" alt="Cardio & Bike Swap" />
-  <img src="screenshots/free-mode.jpg" width="185" alt="Free Mode" />
-  <img src="screenshots/timer.jpg" width="185" alt="Guided Timer" />
+  <img src="coach-hyrox.jpg" width="185" alt="Plan Coach HYROX" />
+  <img src="coach-run.jpg" width="185" alt="Cardio & Bike Swap" />
+  <img src="free-mode.jpg" width="185" alt="Free Mode" />
+  <img src="timer.jpg" width="185" alt="Guided Timer" />
 </p>
 
 </div>
