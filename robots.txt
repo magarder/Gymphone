@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://magarder.github.io/Gymphone/sitemap.xml
